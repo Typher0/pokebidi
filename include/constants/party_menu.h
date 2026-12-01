@@ -1,11 +1,6 @@
 #ifndef GUARD_CONSTANTS_PARTY_MENU_H
 #define GUARD_CONSTANTS_PARTY_MENU_H
 
-#include "config/swsh_party_menu.h"
-
-#define PC_MON_CHOSEN 0xFE
-#define PARTY_NOTHING_CHOSEN 0xFF
-
 #define AILMENT_NONE  0
 #define AILMENT_PSN   1
 #define AILMENT_PRZ   2
@@ -32,8 +27,6 @@
 #define PARTY_ACTION_MINIGAME           13
 #define PARTY_ACTION_SEND_MON_TO_BOX    14
 #define PARTY_ACTION_CHOOSE_FAINTED_MON 15
-#define PARTY_ACTION_MOVE_ITEM          16
-#define PARTY_ACTION_FUSION             17
 
 // IDs for DisplayPartyMenuStdMessage, to display the message at the bottom of the party menu
 #define PARTY_MSG_CHOOSE_MON                0
@@ -68,7 +61,6 @@
 #define PARTY_MSG_NO_POKEMON                29
 #define PARTY_MSG_CHOOSE_MON_FOR_BOX        30
 #define PARTY_MSG_MOVE_ITEM_WHERE           31
-#define PARTY_MSG_SEND_MON_TO_BOX           32
 
 #define PARTY_MSG_NONE                      127
 
@@ -79,13 +71,14 @@
 #define PARTYBOX_DESC_SECOND      3
 #define PARTYBOX_DESC_THIRD       4
 #define PARTYBOX_DESC_FOURTH      5
-#define PARTYBOX_DESC_ABLE        6
-#define PARTYBOX_DESC_NOT_ABLE    7
-#define PARTYBOX_DESC_ABLE_2      8
-#define PARTYBOX_DESC_NOT_ABLE_2  9
-#define PARTYBOX_DESC_LEARNED     10
-#define PARTYBOX_DESC_HAVE        11
-#define PARTYBOX_DESC_DONT_HAVE   12
+#define PARTYBOX_DESC_FIFTH       6
+#define PARTYBOX_DESC_ABLE        7
+#define PARTYBOX_DESC_NOT_ABLE    8
+#define PARTYBOX_DESC_ABLE_2      9
+#define PARTYBOX_DESC_NOT_ABLE_2  10
+#define PARTYBOX_DESC_LEARNED     11
+#define PARTYBOX_DESC_HAVE        12
+#define PARTYBOX_DESC_DONT_HAVE   13
 
 #define SELECTWINDOW_ACTIONS     0
 #define SELECTWINDOW_ITEM        1
