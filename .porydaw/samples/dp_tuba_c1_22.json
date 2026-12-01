@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 36,
+        "cropEnd": 2114,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 2113,
+        "loopOn": true,
+        "loopStart": 1196,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_tuba_c1_22.aif",
+        "sf2Zone": -1,
+        "sha256": "74e3e403a963acdf334ac641fbd62dd91f55ac6b5fb6568c19fb12b15d147e6d"
+    },
+    "version": 1
+}

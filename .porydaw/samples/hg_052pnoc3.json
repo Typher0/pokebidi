@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 48,
+        "cropEnd": 2270,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 2269,
+        "loopOn": true,
+        "loopStart": 587,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/hg_052pnoc3.aif",
+        "sf2Zone": -1,
+        "sha256": "1df0d134c3dc626f77876f920ca1aec62ab91c7b002291e0d66633bc45b77079"
+    },
+    "version": 1
+}

@@ -3642,9 +3642,6 @@ static const struct SpriteFrameImage sPicTable_ShayminSky[] = {
 static const struct SpriteFrameImage sPicTable_Arceus[] = {
     overworld_ascending_frames(gObjectEventPic_Arceus, 8, 8),
 };
-static const struct SpriteFrameImage sPicTable_ArceusSound[] = {
-    overworld_ascending_frames(gObjectEventPic_ArceusSound, 8, 8),
-};
 #endif //P_FAMILY_ARCEUS
 
 #if P_FAMILY_VICTINI

@@ -30,6 +30,27 @@ enum __attribute__((packed)) Type
 };
 
 // Pokémon egg groups
+enum __attribute__((packed)) EggGroup
+{
+    EGG_GROUP_NONE,
+    EGG_GROUP_MONSTER,
+    EGG_GROUP_WATER_1,
+    EGG_GROUP_BUG,
+    EGG_GROUP_FLYING,
+    EGG_GROUP_FIELD,
+    EGG_GROUP_FAIRY,
+    EGG_GROUP_GRASS,
+    EGG_GROUP_HUMAN_LIKE,
+    EGG_GROUP_WATER_3,
+    EGG_GROUP_MINERAL,
+    EGG_GROUP_AMORPHOUS,
+    EGG_GROUP_WATER_2,
+    EGG_GROUP_DITTO,
+    EGG_GROUP_DRAGON,
+    EGG_GROUP_NO_EGGS_DISCOVERED,
+};
+
+// Pokémon egg groups
 #define EGG_GROUP_NONE                0
 #define EGG_GROUP_MONSTER             1
 #define EGG_GROUP_WATER_1             2
@@ -383,6 +404,15 @@ enum ShinyMode {
     SHINY_MODE_ALWAYS,
     SHINY_MODE_RANDOM,
     SHINY_MODE_NEVER
+};
+
+enum GeneratedMonOrigin
+{
+    UNDEFINED_MON_ORIGIN,
+    WILDMON_ORIGIN,
+    STATIC_WILDMON_ORIGIN,
+    ROAMER_ORIGIN,
+    GIFTMON_ORIGIN
 };
 
 #define MON_PIC_WIDTH 64

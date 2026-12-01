@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 48,
+        "cropEnd": 5499,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 5498,
+        "loopOn": true,
+        "loopStart": 3696,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_octhit_c2_16.aif",
+        "sf2Zone": -1,
+        "sha256": "ee065ae6b6d4a623ba436d407ac780288dc1cd15c6f0dd09bde516df5af7287a"
+    },
+    "version": 1
+}

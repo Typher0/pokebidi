@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 60,
+        "cropEnd": 4349,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 4348,
+        "loopOn": true,
+        "loopStart": 1514,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/hg_003accorc4.aif",
+        "sf2Zone": -1,
+        "sha256": "f0a9dd55407fcc61bb36ec90efeb74abd0ade7b6fc89886493c906eed2f8cb55"
+    },
+    "version": 1
+}

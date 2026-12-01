@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 96,
+        "cropEnd": 4740,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 4739,
+        "loopOn": true,
+        "loopStart": 2955,
+        "normalizeMode": 0,
+        "targetRate": 1688
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_vibra_c6_16.aif",
+        "sf2Zone": -1,
+        "sha256": "a9cb1d48a1e0eac876d01d86fc88ca8f6f9d78939862df59f9d734a3f0a67402"
+    },
+    "version": 1
+}

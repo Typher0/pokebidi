@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 60,
+        "cropEnd": 3374,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 3373,
+        "loopOn": true,
+        "loopStart": 1764,
+        "normalizeMode": 0,
+        "targetRate": 10800
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_el_pia2_c3_22.aif",
+        "sf2Zone": -1,
+        "sha256": "851aaeda303d8d4ad60edb26825e38660b6d641126caff9e3c3525ff9e4d9c0c"
+    },
+    "version": 1
+}

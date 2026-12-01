@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 60,
+        "cropEnd": 6368256,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 0,
+        "loopOn": false,
+        "loopStart": 0,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Downloads/Nostalgia Incarnate_Zephyr Town.mp3",
+        "sf2Zone": -1,
+        "sha256": "413a48f53ecc5633c04811d8a3c8315ba3be0c8ca33749042a2533af03a13faa"
+    },
+    "version": 1
+}

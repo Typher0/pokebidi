@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 60,
+        "cropEnd": 2804,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 2802,
+        "loopOn": true,
+        "loopStart": 876,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/hg_000uprigc2.aif",
+        "sf2Zone": -1,
+        "sha256": "3855487f2f733b22f31d47e3b579a78bf55659ccccb4f8b14643c58041aea16f"
+    },
+    "version": 1
+}

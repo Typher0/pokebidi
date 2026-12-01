@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 72,
+        "cropEnd": 2411,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 2410,
+        "loopOn": true,
+        "loopStart": 483,
+        "normalizeMode": 0,
+        "targetRate": 5256
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/hg_069marimc5.aif",
+        "sf2Zone": -1,
+        "sha256": "b7b3ef8d3fce7b4205b20a9cedd518464e85e5c7aaaedff7a0d6d77dd307fcc8"
+    },
+    "version": 1
+}

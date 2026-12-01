@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 72,
+        "cropEnd": 5025,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 5024,
+        "loopOn": true,
+        "loopStart": 2472,
+        "normalizeMode": 0,
+        "targetRate": 11038
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/hg_050glocknc5.aif",
+        "sf2Zone": -1,
+        "sha256": "22b42171ad738ad8ed8be377a76bd680db9026a2942d9c79109d731a723f1cab"
+    },
+    "version": 1
+}

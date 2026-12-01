@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 38,
+        "cropEnd": 2644,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 0,
+        "loopOn": false,
+        "loopStart": 0,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_oct_snare_16.aif",
+        "sf2Zone": -1,
+        "sha256": "3482964c6d685c288f96f554ec156e1cc78fdd6d06af903e36be3801673216f3"
+    },
+    "version": 1
+}

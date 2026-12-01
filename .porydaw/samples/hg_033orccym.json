@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 60,
+        "cropEnd": 4790,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 4789,
+        "loopOn": true,
+        "loopStart": 1418,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/hg_033orccym.aif",
+        "sf2Zone": -1,
+        "sha256": "c25618d3f5d00dac7eba32685ac315f66beac69f20095ba5de2856f0f12f1c4b"
+    },
+    "version": 1
+}

@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 60,
+        "cropEnd": 3228,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 3227,
+        "loopOn": true,
+        "loopStart": 722,
+        "normalizeMode": 0,
+        "targetRate": 6689
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/hg_choirc5.aif",
+        "sf2Zone": -1,
+        "sha256": "0d9aad57d795538dbfa14f5b21c513e454dfdf87c92395f7afdbcf3cecf06cdb"
+    },
+    "version": 1
+}

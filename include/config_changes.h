@@ -40,7 +40,7 @@ AI_CONFIG_DEFINITIONS(UNPACK_BATTLE_CONFIG_GETTER)
 
 #define GetConfig(name) GetConfig_##name()
 
-u32 GetConfigInternal(enum ConfigTag configTag);
+ARM_FUNC u32 GetConfigInternal(enum ConfigTag configTag);
 void SetConfig(enum ConfigTag configTag, u32 value);
 
 #if TESTING

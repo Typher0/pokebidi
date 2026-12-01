@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 52,
+        "cropEnd": 4823,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 4822,
+        "loopOn": true,
+        "loopStart": 2448,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_power_gt_e2_16.aif",
+        "sf2Zone": -1,
+        "sha256": "8ed93ccdc47ac2caa89657406fd36fef1fec9f57326425cd752b621c05e04b4b"
+    },
+    "version": 1
+}

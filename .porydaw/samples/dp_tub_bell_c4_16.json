@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 60,
+        "cropEnd": 3345,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 3344,
+        "loopOn": true,
+        "loopStart": 1307,
+        "normalizeMode": 0,
+        "targetRate": 10500
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_tub_bell_c4_16.aif",
+        "sf2Zone": -1,
+        "sha256": "ca67aa8e862ff3c575a424e317f3b9a499f2ee0173841e7e88c9b8950fd9adf1"
+    },
+    "version": 1
+}

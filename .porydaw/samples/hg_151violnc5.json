@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 60,
+        "cropEnd": 2705,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 2703,
+        "loopOn": true,
+        "loopStart": 1008,
+        "normalizeMode": 0,
+        "targetRate": 5256
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/hg_151violnc5.aif",
+        "sf2Zone": -1,
+        "sha256": "e09376953690e1e65808e86a241b80f69f038e044fa811ff4396c406d6afb6d1"
+    },
+    "version": 1
+}

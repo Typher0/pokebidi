@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 60,
+        "cropEnd": 4956,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 4955,
+        "loopOn": true,
+        "loopStart": 2989,
+        "normalizeMode": 0,
+        "targetRate": 12100
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_marin_c3_16.aif",
+        "sf2Zone": -1,
+        "sha256": "f948a8a40827f4f677bb95548261e70ec6914e11f0103b194d1129a4db34390e"
+    },
+    "version": 1
+}

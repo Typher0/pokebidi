@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 60,
+        "cropEnd": 2158,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 2157,
+        "loopOn": true,
+        "loopStart": 616,
+        "normalizeMode": 0,
+        "targetRate": 10524
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/hg_133timpg3.aif",
+        "sf2Zone": -1,
+        "sha256": "06f4785805abe6e6f9a03b40d8d7bb37b3a20dff1a92823d64957277cf20172a"
+    },
+    "version": 1
+}

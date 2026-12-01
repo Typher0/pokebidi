@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 60,
+        "cropEnd": 3520,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 3518,
+        "loopOn": true,
+        "loopStart": 1056,
+        "normalizeMode": 0,
+        "targetRate": 6689
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/hg_027cleanc5.aif",
+        "sf2Zone": -1,
+        "sha256": "0a40a08a0c3a147e159076d48ff4bd0fd029e384b9125a0a0992536639cd2a7b"
+    },
+    "version": 1
+}

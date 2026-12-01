@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 96,
+        "cropEnd": 2344,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 2343,
+        "loopOn": true,
+        "loopStart": 1134,
+        "normalizeMode": 0,
+        "targetRate": 1700
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_harp_c6_16.aif",
+        "sf2Zone": -1,
+        "sha256": "12469481bd288bbd5283a428fb9cce77018cf6b4008e03f40f699e58fed5e699"
+    },
+    "version": 1
+}

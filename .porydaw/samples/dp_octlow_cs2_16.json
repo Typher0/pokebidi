@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 61,
+        "cropEnd": 1275,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 1274,
+        "loopOn": true,
+        "loopStart": 734,
+        "normalizeMode": 0,
+        "targetRate": 7079
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_octlow_cs2_16.aif",
+        "sf2Zone": -1,
+        "sha256": "5c13933bfd7c9c678decc160d74b38e85410cec8924c11a98e7ef03d0b819a3a"
+    },
+    "version": 1
+}

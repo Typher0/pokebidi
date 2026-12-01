@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 36,
+        "cropEnd": 4660,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 4659,
+        "loopOn": true,
+        "loopStart": 2285,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_clavi_c1_16.aif",
+        "sf2Zone": -1,
+        "sha256": "71d8d6eb75f9fc381fa791fffa5e263f4e597fd6f31b2f4be3d4f28e878aa34b"
+    },
+    "version": 1
+}

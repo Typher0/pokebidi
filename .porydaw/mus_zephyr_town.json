@@ -1,0 +1,18 @@
+{
+    "view": {
+        "editCursorTick": 0,
+        "eventList": false,
+        "gridMinDenom": 0,
+        "gridTriplet": false,
+        "keyHeight": 11.228779098479379,
+        "laneHeight": 48,
+        "pxPerBeat": 84.47936242885515,
+        "scrollPx": 0,
+        "scrollY": 280.125,
+        "selectedTrack": 5,
+        "splitter": [
+            717,
+            150
+        ]
+    }
+}

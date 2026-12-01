@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 42,
+        "cropEnd": 1753,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 0,
+        "loopOn": false,
+        "loopStart": 0,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_closehight_16.aif",
+        "sf2Zone": -1,
+        "sha256": "f68409d02cce6d9d1233956a0003e86d758404f404444ee737d7823173bf6dc4"
+    },
+    "version": 1
+}
