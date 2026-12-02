@@ -1,17 +1,46 @@
-# Miriam's Unbound Style Start Menu ![](https://img.shields.io/badge/Version-0.1.1a-red?style=for-the-badge&logo=git&logoColor=red)
+# Miriam's Unbound Style Start Menu
 
-[![](https://img.shields.io/badge/pokeemerald--expansion-1.16.1-blue?style=for-the-badge&logo=github&link=https%3A%2F%2Fgithub.com%2Frh-hideout%2Fpokeemerald-expansion)](https://github.com/rh-hideout/pokeemerald-expansion)
+[![pokeemerald-expansion](https://img.shields.io/badge/pokeemerald--expansion-upcoming-blue?style=flat-square&logo=github)](https://github.com/rh-hideout/pokeemerald-expansion/)
+![Status Alpha](https://img.shields.io/badge/status-alpha-red?style=flat-square)
 
-Based off RHH's [pokeemerald-expansion 1.16.1](https://github.com/rh-hideout/pokeemerald-expansion/).
+This is a feature branch implementing a graphical start menu inspired by the one
+from Pokémon Unbound.
+It uses sprites for start menu entries and is meant to be easily extensible so
+users can change the icons, or add new items.
 
-This is the first iteration of my feature branch that adds a sprite based start menu similar to Pokémon Unbound. This is still in alpha and needs a lot of testing.
+## Features
+
+- Rearrange icons freely during gameplay.
+- Compatible with the Day Night System in expansion.
+- Handles flash darkness properly.
+- Easily extensible should you want to add more items.
+
+## Showcase
+
+<img width="240" height="160" alt="pokeemerald-3" src="https://github.com/user-attachments/assets/771e663f-525d-4272-9a0e-2f2cc33a5a5b" />
+<img width="240" height="160" alt="pokeemerald-2" src="https://github.com/user-attachments/assets/156f726c-37e2-40c7-aee0-5469de4bd4e4" />
+<img width="240" height="160" alt="pokeemerald-1" src="https://github.com/user-attachments/assets/69450f2f-b57c-4c53-8d9b-7eabac97acec" />
+<img width="240" height="160" alt="pokeemerald-0" src="https://github.com/user-attachments/assets/3b1ec11d-f9df-45b0-8462-cbad876e6c88" />
+
+https://github.com/user-attachments/assets/82aa4668-2402-4ebb-90af-47913e0e1622
 
 ## Credits
 
-Find the credits for expansion [here](https://github.com/rh-hideout/pokeemerald-expansion/blob/master/CREDITS.md)
+[![credits](https://img.shields.io/github/all-contributors/rh-hideout/pokeemerald-expansion/upcoming)](CREDITS.md)
 
-- hedara (`even_sprite` functions)
-- vol (icons)
+This branch is based off of RHH's [pokeemerald-expansion](https://github.com/rh-hideout/pokeemerald-expansion/).
+In addition, code and/or assets were used from the following people:
 
+### Hedara
 
+- The sprite utility functions in `even_sprite.c`
 
+### Vol
+
+- The original icons in this branch were taken from Vol's start menu
+
+### Brendan
+
+- Testing, fixes for the battle pyramid and safari zone.
+- The following icons were borrowed from Brendan's fork of this branch: Debug
+- The icons for the Safari Zone were taken from said fork as well.
