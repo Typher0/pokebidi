@@ -16356,7 +16356,7 @@ const u8 gMonIcon_Cacturado[] = INCGFX_U8("graphics/pokemon/cacturado/icon.png",
     const u16 gOverworldPalette_ArceusFairy[] = INCGFX_U16("graphics/pokemon/arceus/fairy/overworld_normal.pal", ".gbapal");
     const u16 gShinyOverworldPalette_ArceusFairy[] = INCGFX_U16("graphics/pokemon/arceus/fairy/overworld_shiny.pal", ".gbapal");
     const u16 gOverworldPalette_ArceusSound[] = INCGFX_U16("graphics/pokemon/arceus/sound/overworld_normal.pal", ".gbapal");
-c   onst u16 gShinyOverworldPalette_ArceusSound[] = INCGFX_U16("graphics/pokemon/arceus/sound/overworld_shiny.pal", ".gbapal");
+    const u16 gShinyOverworldPalette_ArceusSound[] = INCGFX_U16("graphics/pokemon/arceus/sound/overworld_shiny.pal", ".gbapal");
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 #endif //P_FAMILY_ARCEUS

@@ -61,6 +61,7 @@
 #include "constants/weather.h"
 #include "fishing.h"
 #include "bxpy.h"
+#include "rtc.h"
 
 enum TransitionType
 {
@@ -602,29 +603,31 @@ void BattleSetup_StartLegendaryBattle(void)
     {
     case SPECIES_GROUDON:
     case SPECIES_GROUDON_PRIMAL:
-        CreateBattleStartTask(B_TRANSITION_GROUDON, MUS_VS_KYOGRE_GROUDON);
+        CreateBattleStartTask(B_TRANSITION_GROUDON, MUS_HG_VS_KYOGRE_GROUDON);
         break;
     case SPECIES_KYOGRE:
     case SPECIES_KYOGRE_PRIMAL:
-        CreateBattleStartTask(B_TRANSITION_KYOGRE, MUS_VS_KYOGRE_GROUDON);
+        CreateBattleStartTask(B_TRANSITION_KYOGRE, MUS_HG_VS_KYOGRE_GROUDON);
         break;
     case SPECIES_RAYQUAZA:
     case SPECIES_RAYQUAZA_MEGA:
-        CreateBattleStartTask(B_TRANSITION_RAYQUAZA, MUS_VS_RAYQUAZA);
+        CreateBattleStartTask(B_TRANSITION_RAYQUAZA, MUS_HG_VS_KYOGRE_GROUDON);
         break;
     case SPECIES_DEOXYS_NORMAL:
     case SPECIES_DEOXYS_ATTACK:
     case SPECIES_DEOXYS_DEFENSE:
     case SPECIES_DEOXYS_SPEED:
-        CreateBattleStartTask(B_TRANSITION_BLUR, MUS_RG_VS_DEOXYS);
+        CreateBattleStartTask(B_TRANSITION_BLUR, MUS_DP_VS_LEGEND);
         break;
     case SPECIES_LUGIA:
+            CreateBattleStartTask(B_TRANSITION_BLUR, MUS_HG_VS_LUGIA);
+            break;
     case SPECIES_HO_OH:
     default:
-        CreateBattleStartTask(B_TRANSITION_BLUR, MUS_RG_VS_LEGEND);
+        CreateBattleStartTask(B_TRANSITION_BLUR, MUS_HG_VS_HO_OH);
         break;
     case SPECIES_MEW:
-        CreateBattleStartTask(B_TRANSITION_GRID_SQUARES, MUS_VS_MEW);
+        CreateBattleStartTask(B_TRANSITION_GRID_SQUARES, MUS_DP_VS_LEGEND);
         break;
     }
 
@@ -641,9 +644,9 @@ void StartGroudonKyogreBattle(void)
     gBattleTypeFlags = BATTLE_TYPE_LEGENDARY;
 
     if (gGameVersion == VERSION_RUBY)
-        CreateBattleStartTask(B_TRANSITION_ANGLED_WIPES, MUS_VS_KYOGRE_GROUDON); // GROUDON
+        CreateBattleStartTask(B_TRANSITION_ANGLED_WIPES, MUS_HG_VS_KYOGRE_GROUDON); // GROUDON
     else
-        CreateBattleStartTask(B_TRANSITION_RIPPLE, MUS_VS_KYOGRE_GROUDON); // KYOGRE
+        CreateBattleStartTask(B_TRANSITION_RIPPLE, MUS_HG_VS_KYOGRE_GROUDON); // KYOGRE
 
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
@@ -676,7 +679,7 @@ void StartRegiBattle(void)
         transitionId = B_TRANSITION_GRID_SQUARES;
         break;
     }
-    CreateBattleStartTask(transitionId, MUS_VS_REGI);
+    CreateBattleStartTask(transitionId, MUS_PL_VS_REGI);
 
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
@@ -775,56 +778,280 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
 
     tileBehavior = MapGridGetMetatileBehaviorAt(x, y);
 
-    if (MetatileBehavior_IsTallGrass(tileBehavior))
-        return BATTLE_ENVIRONMENT_GRASS;
-    if (MetatileBehavior_IsLongGrass(tileBehavior))
-        return BATTLE_ENVIRONMENT_LONG_GRASS;
-    if (MetatileBehavior_IsSandOrDeepSand(tileBehavior))
-        return BATTLE_ENVIRONMENT_SAND;
+    if (MetatileBehavior_IsTallGrass(tileBehavior) && gTimeOfDay == TIME_MORNING)
+        return BATTLE_ENVIRONMENT_ROUTE;
+    if (MetatileBehavior_IsTallGrass(tileBehavior) && gTimeOfDay == TIME_DAY)
+        return BATTLE_ENVIRONMENT_ROUTE;
+    if (MetatileBehavior_IsTallGrass(tileBehavior) && gTimeOfDay == TIME_EVENING)
+        return BATTLE_ENVIRONMENT_ROUTE_E;
+    if (MetatileBehavior_IsTallGrass(tileBehavior) && gTimeOfDay == TIME_NIGHT)
+        return BATTLE_ENVIRONMENT_ROUTE_N;
+    if (MetatileBehavior_IsLongGrass(tileBehavior) && gTimeOfDay == TIME_MORNING)
+        return BATTLE_ENVIRONMENT_ROUTE;
+    if (MetatileBehavior_IsLongGrass(tileBehavior) && gTimeOfDay == TIME_DAY)
+        return BATTLE_ENVIRONMENT_ROUTE;
+    if (MetatileBehavior_IsLongGrass(tileBehavior) && gTimeOfDay == TIME_EVENING)
+        return BATTLE_ENVIRONMENT_ROUTE_E;
+    if (MetatileBehavior_IsLongGrass(tileBehavior) && gTimeOfDay == TIME_NIGHT)
+        return BATTLE_ENVIRONMENT_ROUTE_N;
+    if (MetatileBehavior_IsSnowyGrass(tileBehavior) && gTimeOfDay == TIME_MORNING)
+        return BATTLE_ENVIRONMENT_SNOW;
+    if (MetatileBehavior_IsSnowyGrass(tileBehavior) && gTimeOfDay == TIME_DAY)
+        return BATTLE_ENVIRONMENT_SNOW;
+    if (MetatileBehavior_IsSnowyGrass(tileBehavior) && gTimeOfDay == TIME_EVENING)
+        return BATTLE_ENVIRONMENT_SNOW_E;
+    if (MetatileBehavior_IsSnowyGrass(tileBehavior) && gTimeOfDay == TIME_NIGHT)
+        return BATTLE_ENVIRONMENT_SNOW_N;
+    if (MetatileBehavior_IsSandOrDeepSand(tileBehavior) && gTimeOfDay == TIME_MORNING)
+        return BATTLE_ENVIRONMENT_BEACH;
+    if (MetatileBehavior_IsSandOrDeepSand(tileBehavior) && gTimeOfDay == TIME_DAY)
+        return BATTLE_ENVIRONMENT_BEACH;
+    if (MetatileBehavior_IsSandOrDeepSand(tileBehavior) && gTimeOfDay == TIME_EVENING)
+        return BATTLE_ENVIRONMENT_BEACH_E;
+    if (MetatileBehavior_IsSandOrDeepSand(tileBehavior) && gTimeOfDay == TIME_NIGHT)
+        return BATTLE_ENVIRONMENT_BEACH_N;
 
     switch (gMapHeader.mapType)
     {
     case MAP_TYPE_TOWN:
     case MAP_TYPE_CITY:
+        if (gTimeOfDay == TIME_MORNING)
+            return BATTLE_ENVIRONMENT_CITY;
+        if (gTimeOfDay == TIME_DAY)
+            return BATTLE_ENVIRONMENT_CITY;
+        if (gTimeOfDay == TIME_EVENING)
+            return BATTLE_ENVIRONMENT_CITY_E;
+        if (gTimeOfDay == TIME_NIGHT)
+            return BATTLE_ENVIRONMENT_CITY_N;
+        break;
     case MAP_TYPE_ROUTE:
+        if (gTimeOfDay == TIME_MORNING)
+            return BATTLE_ENVIRONMENT_ROUTE;
+        if (gTimeOfDay == TIME_DAY)
+            return BATTLE_ENVIRONMENT_ROUTE;
+        if (gTimeOfDay == TIME_EVENING)
+            return BATTLE_ENVIRONMENT_ROUTE_E;
+        if (gTimeOfDay == TIME_NIGHT)
+            return BATTLE_ENVIRONMENT_ROUTE_N;
+        break;
+    case MAP_TYPE_ROUTE_SNOWY:
+        if (gTimeOfDay == TIME_MORNING)
+            return BATTLE_ENVIRONMENT_SNOW;
+        if (gTimeOfDay == TIME_DAY)
+            return BATTLE_ENVIRONMENT_SNOW;
+        if (gTimeOfDay == TIME_EVENING)
+            return BATTLE_ENVIRONMENT_SNOW_E;
+        if (gTimeOfDay == TIME_NIGHT)
+            return BATTLE_ENVIRONMENT_SNOW_N;
+        break;
+    case MAP_TYPE_ROUTE_DESERT:
+        if (gTimeOfDay == TIME_MORNING)
+            return BATTLE_ENVIRONMENT_DESERT;
+        if (gTimeOfDay == TIME_DAY)
+            return BATTLE_ENVIRONMENT_DESERT;
+        if (gTimeOfDay == TIME_EVENING)
+            return BATTLE_ENVIRONMENT_DESERT_E;
+        if (gTimeOfDay == TIME_NIGHT)
+            return BATTLE_ENVIRONMENT_DESERT_N;
+        break;
+    case MAP_TYPE_SWAMP:
+        if (gTimeOfDay == TIME_MORNING)
+            return BATTLE_ENVIRONMENT_SWAMP;
+        if (gTimeOfDay == TIME_DAY)
+            return BATTLE_ENVIRONMENT_SWAMP;
+        if (gTimeOfDay == TIME_EVENING)
+            return BATTLE_ENVIRONMENT_SWAMP_E;
+        if (gTimeOfDay == TIME_NIGHT)
+            return BATTLE_ENVIRONMENT_SWAMP_N;
+        break;
+    case MAP_TYPE_SAFARI:
+        if (gTimeOfDay == TIME_MORNING)
+            return BATTLE_ENVIRONMENT_SAFARI;
+        if (gTimeOfDay == TIME_DAY)
+            return BATTLE_ENVIRONMENT_SAFARI;
+        if (gTimeOfDay == TIME_EVENING)
+            return BATTLE_ENVIRONMENT_SAFARI_E;
+        if (gTimeOfDay == TIME_NIGHT)
+            return BATTLE_ENVIRONMENT_SAFARI_N;
+        break;
+    case MAP_TYPE_CRAG:
+        if (gTimeOfDay == TIME_MORNING)
+            return BATTLE_ENVIRONMENT_CRAG;
+        if (gTimeOfDay == TIME_DAY)
+            return BATTLE_ENVIRONMENT_CRAG;
+        if (gTimeOfDay == TIME_EVENING)
+            return BATTLE_ENVIRONMENT_CRAG_E;
+        if (gTimeOfDay == TIME_NIGHT)
+            return BATTLE_ENVIRONMENT_CRAG_N;
+        break;
+    case MAP_TYPE_AUTUMN:
+        if (gTimeOfDay == TIME_MORNING)
+            return BATTLE_ENVIRONMENT_AUTUMN_FOREST;
+        if (gTimeOfDay == TIME_DAY)
+            return BATTLE_ENVIRONMENT_AUTUMN_FOREST;
+        if (gTimeOfDay == TIME_EVENING)
+            return BATTLE_ENVIRONMENT_AUTUMN_FOREST_E;
+        if (gTimeOfDay == TIME_NIGHT)
+            return BATTLE_ENVIRONMENT_AUTUMN_FOREST_N;
+        break;
+    case MAP_TYPE_MOUNTAIN_BROWN:
+        if (gTimeOfDay == TIME_MORNING)
+            return BATTLE_ENVIRONMENT_MOUNTAIN;
+        if (gTimeOfDay == TIME_DAY)
+            return BATTLE_ENVIRONMENT_MOUNTAIN;
+        if (gTimeOfDay == TIME_EVENING)
+            return BATTLE_ENVIRONMENT_MOUNTAIN_E;
+        if (gTimeOfDay == TIME_NIGHT)
+            return BATTLE_ENVIRONMENT_MOUNTAIN_N;
+        break;
+    case MAP_TYPE_MOUNTAIN_SNOWY:
+        if (gTimeOfDay == TIME_MORNING)
+            return BATTLE_ENVIRONMENT_MOUNTAIN_SNOW;
+        if (gTimeOfDay == TIME_DAY)
+            return BATTLE_ENVIRONMENT_MOUNTAIN_SNOW;
+        if (gTimeOfDay == TIME_EVENING)
+            return BATTLE_ENVIRONMENT_MOUNTAIN_SNOW_E;
+        if (gTimeOfDay == TIME_NIGHT)
+            return BATTLE_ENVIRONMENT_MOUNTAIN_SNOW_N;
+        break;
+    case MAP_TYPE_MOUNTAIN_GRAY:
+        if (gTimeOfDay == TIME_MORNING)
+            return BATTLE_ENVIRONMENT_ROCKY;
+        if (gTimeOfDay == TIME_DAY)
+            return BATTLE_ENVIRONMENT_ROCKY;
+        if (gTimeOfDay == TIME_EVENING)
+            return BATTLE_ENVIRONMENT_ROCKY_E;
+        if (gTimeOfDay == TIME_NIGHT)
+            return BATTLE_ENVIRONMENT_ROCKY_N;
+        break;
+    case MAP_TYPE_MOUNTAIN_VOLCANO:
+        if (gTimeOfDay == TIME_MORNING)
+            return BATTLE_ENVIRONMENT_VOLCANO;
+        if (gTimeOfDay == TIME_DAY)
+            return BATTLE_ENVIRONMENT_VOLCANO;
+        if (gTimeOfDay == TIME_EVENING)
+            return BATTLE_ENVIRONMENT_VOLCANO_E;
+        if (gTimeOfDay == TIME_NIGHT)
+            return BATTLE_ENVIRONMENT_VOLCANO_N;
         break;
     case MAP_TYPE_UNDERGROUND:
         if (MetatileBehavior_IsIndoorEncounter(tileBehavior))
-            return BATTLE_ENVIRONMENT_BUILDING;
+            return BATTLE_ENVIRONMENT_INDOOR;
         if (MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehavior))
-            return BATTLE_ENVIRONMENT_POND;
+            return BATTLE_ENVIRONMENT_SEA;
         return BATTLE_ENVIRONMENT_CAVE;
+    case MAP_TYPE_UNDERGROUND_GRAY:
+        if (MetatileBehavior_IsIndoorEncounter(tileBehavior))
+            return BATTLE_ENVIRONMENT_INDOOR;
+        if (MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehavior))
+            return BATTLE_ENVIRONMENT_SEA;
+        return BATTLE_ENVIRONMENT_CAVE_DARK;
+    case MAP_TYPE_UNDERGROUND_SNOWY:
+        if (MetatileBehavior_IsIndoorEncounter(tileBehavior))
+            return BATTLE_ENVIRONMENT_INDOOR;
+        if (MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehavior))
+            return BATTLE_ENVIRONMENT_SEA;
+        return BATTLE_ENVIRONMENT_CAVE_SNOW;
+    case MAP_TYPE_UNDERGROUND_MAGMA:
+        if (MetatileBehavior_IsIndoorEncounter(tileBehavior))
+            return BATTLE_ENVIRONMENT_INDOOR;
+        if (MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehavior))
+            return BATTLE_ENVIRONMENT_SEA;
+        return BATTLE_ENVIRONMENT_CAVE_MAGMA;
     case MAP_TYPE_INDOOR:
     case MAP_TYPE_SECRET_BASE:
-        return BATTLE_ENVIRONMENT_BUILDING;
+        return BATTLE_ENVIRONMENT_INDOOR;
     case MAP_TYPE_UNDERWATER:
-        return BATTLE_ENVIRONMENT_UNDERWATER;
+        if (gTimeOfDay == TIME_MORNING)
+            return BATTLE_ENVIRONMENT_UNDERWATER;
+        if (gTimeOfDay == TIME_DAY)
+            return BATTLE_ENVIRONMENT_UNDERWATER;
+        if (gTimeOfDay == TIME_EVENING)
+            return BATTLE_ENVIRONMENT_UNDERWATER_E;
+        if (gTimeOfDay == TIME_NIGHT)
+            return BATTLE_ENVIRONMENT_UNDERWATER_N;
+        break;
     case MAP_TYPE_OCEAN_ROUTE:
-        if (MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehavior))
-            return BATTLE_ENVIRONMENT_WATER;
-        return BATTLE_ENVIRONMENT_PLAIN;
-    }
-    if (MetatileBehavior_IsDeepOrOceanWater(tileBehavior))
-        return BATTLE_ENVIRONMENT_WATER;
-    if (MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehavior))
-        return BATTLE_ENVIRONMENT_POND;
-    if (MetatileBehavior_IsMountain(tileBehavior))
-        return BATTLE_ENVIRONMENT_MOUNTAIN;
-    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
-    {
-        // Is BRIDGE_TYPE_POND_*?
-        if (MetatileBehavior_GetBridgeType(tileBehavior) != BRIDGE_TYPE_OCEAN)
-            return BATTLE_ENVIRONMENT_POND;
+        if (MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehavior) && gTimeOfDay == TIME_MORNING)
+            return BATTLE_ENVIRONMENT_SEA;
+        if (MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehavior) && gTimeOfDay == TIME_DAY)
+            return BATTLE_ENVIRONMENT_SEA;
+        if (MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehavior) && gTimeOfDay == TIME_EVENING)
+            return BATTLE_ENVIRONMENT_SEA_E;
+        if (MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehavior) && gTimeOfDay == TIME_NIGHT)
+            return BATTLE_ENVIRONMENT_SEA_N;
+        if (gTimeOfDay == TIME_MORNING)
+            return BATTLE_ENVIRONMENT_BEACH;
+        if (gTimeOfDay == TIME_DAY)
+            return BATTLE_ENVIRONMENT_BEACH;
+        if (gTimeOfDay == TIME_EVENING)
+            return BATTLE_ENVIRONMENT_BEACH_E;
+        if (gTimeOfDay == TIME_NIGHT)
+            return BATTLE_ENVIRONMENT_BEACH_N;
+        }
+        if (MetatileBehavior_IsDeepOrOceanWater(tileBehavior) && gTimeOfDay == TIME_MORNING)
+            return BATTLE_ENVIRONMENT_SEA;
+        if (MetatileBehavior_IsDeepOrOceanWater(tileBehavior) && gTimeOfDay == TIME_DAY)
+            return BATTLE_ENVIRONMENT_SEA;
+        if (MetatileBehavior_IsDeepOrOceanWater(tileBehavior) && gTimeOfDay == TIME_EVENING)
+            return BATTLE_ENVIRONMENT_SEA_E;
+        if (MetatileBehavior_IsDeepOrOceanWater(tileBehavior) && gTimeOfDay == TIME_NIGHT)
+            return BATTLE_ENVIRONMENT_SEA_N;
+        if (MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehavior) && gTimeOfDay == TIME_MORNING)
+            return BATTLE_ENVIRONMENT_SEA;
+        if (MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehavior) && gTimeOfDay == TIME_DAY)
+            return BATTLE_ENVIRONMENT_SEA;
+        if (MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehavior) && gTimeOfDay == TIME_EVENING)
+            return BATTLE_ENVIRONMENT_SEA_E;
+        if (MetatileBehavior_IsSurfableWaterOrUnderwater(tileBehavior) && gTimeOfDay == TIME_NIGHT)
+            return BATTLE_ENVIRONMENT_SEA_N;
+        if (MetatileBehavior_IsMountain(tileBehavior) && gTimeOfDay == TIME_MORNING)
+            return BATTLE_ENVIRONMENT_MOUNTAIN;
+        if (MetatileBehavior_IsMountain(tileBehavior) && gTimeOfDay == TIME_DAY)
+            return BATTLE_ENVIRONMENT_MOUNTAIN;
+        if (MetatileBehavior_IsMountain(tileBehavior) && gTimeOfDay == TIME_EVENING)
+            return BATTLE_ENVIRONMENT_MOUNTAIN_E;
+        if (MetatileBehavior_IsMountain(tileBehavior) && gTimeOfDay == TIME_NIGHT)
+            return BATTLE_ENVIRONMENT_MOUNTAIN_N;
+        if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
+        {
+            // Is BRIDGE_TYPE_POND_*?
+            if (MetatileBehavior_GetBridgeType(tileBehavior) != BRIDGE_TYPE_OCEAN && gTimeOfDay == TIME_MORNING)
+                return BATTLE_ENVIRONMENT_ROUTE;
+            if (MetatileBehavior_GetBridgeType(tileBehavior) != BRIDGE_TYPE_OCEAN && gTimeOfDay == TIME_DAY)
+                return BATTLE_ENVIRONMENT_ROUTE;
+            if (MetatileBehavior_GetBridgeType(tileBehavior) != BRIDGE_TYPE_OCEAN && gTimeOfDay == TIME_EVENING)
+                return BATTLE_ENVIRONMENT_ROUTE_E;
+            if (MetatileBehavior_GetBridgeType(tileBehavior) != BRIDGE_TYPE_OCEAN && gTimeOfDay == TIME_NIGHT)
+                return BATTLE_ENVIRONMENT_ROUTE_N;
 
-        if (MetatileBehavior_IsBridgeOverWater(tileBehavior) == TRUE)
-            return BATTLE_ENVIRONMENT_WATER;
-    }
-    if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ROUTE113) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ROUTE113))
-        return BATTLE_ENVIRONMENT_SAND;
-    if (GetSavedWeather() == WEATHER_SANDSTORM)
-        return BATTLE_ENVIRONMENT_SAND;
-
-    return BATTLE_ENVIRONMENT_PLAIN;
+            if (MetatileBehavior_IsBridgeOverWater(tileBehavior) == TRUE && gTimeOfDay == TIME_MORNING)
+                return BATTLE_ENVIRONMENT_BRIDGE;
+            if (MetatileBehavior_IsBridgeOverWater(tileBehavior) == TRUE && gTimeOfDay == TIME_DAY)
+                return BATTLE_ENVIRONMENT_BRIDGE;
+            if (MetatileBehavior_IsBridgeOverWater(tileBehavior) == TRUE && gTimeOfDay == TIME_EVENING)
+                return BATTLE_ENVIRONMENT_BRIDGE_E;
+            if (MetatileBehavior_IsBridgeOverWater(tileBehavior) == TRUE && gTimeOfDay == TIME_NIGHT)
+                return BATTLE_ENVIRONMENT_BRIDGE_N;
+        }
+        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ROUTE113) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ROUTE113) && gTimeOfDay == TIME_MORNING)
+            return BATTLE_ENVIRONMENT_DESERT;
+        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ROUTE113) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ROUTE113) && gTimeOfDay == TIME_DAY)
+            return BATTLE_ENVIRONMENT_DESERT;
+        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ROUTE113) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ROUTE113) && gTimeOfDay == TIME_EVENING)
+            return BATTLE_ENVIRONMENT_DESERT_E;
+        if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ROUTE113) && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ROUTE113) && gTimeOfDay == TIME_NIGHT)
+            return BATTLE_ENVIRONMENT_DESERT_N;
+        if (GetSavedWeather() == WEATHER_SNOW && gTimeOfDay == TIME_MORNING)
+            return BATTLE_ENVIRONMENT_SNOW;
+        if (GetSavedWeather() == WEATHER_SNOW && gTimeOfDay == TIME_DAY)
+            return BATTLE_ENVIRONMENT_SNOW;
+        if (GetSavedWeather() == WEATHER_SNOW && gTimeOfDay == TIME_EVENING)
+            return BATTLE_ENVIRONMENT_SNOW_E;
+        if (GetSavedWeather() == WEATHER_SNOW && gTimeOfDay == TIME_NIGHT)
+            return BATTLE_ENVIRONMENT_SNOW_N;
+        
+        return BATTLE_ENVIRONMENT_INDOOR;
 }
 
 static enum TransitionType GetBattleTransitionTypeByMap(void)
@@ -1226,7 +1453,7 @@ static void BattleSetup_ConfigureTrainerBattle(TrainerBattleParameter *battlePar
 
     PUSH       (EventSnippet_Lock)
     PUSH_IF_SET(EventSnippet_FacePlayer, battleParams->params.facePlayer)
-    PUSH       (EventSnippet_RevealTrainer)
+    PUSH_IF_SET(EventSnippet_RevealTrainer, battleParams->params.facePlayer)
 
     bool32 isTrainerDefeated = !battleParams->params.skipFlagCheck && GetTrainerFlag();
 

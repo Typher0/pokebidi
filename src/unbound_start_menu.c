@@ -750,13 +750,11 @@ static void Usm_ShowSafariText(void)
     FillWindowPixelBuffer(winId, PIXEL_FILL(Usm_GetWindowBaseColor(USM_WIN_INFO)));
 
     BlitBitmapToWindow(winId, sUsmStepGfx, 2, 5, 8, 8);
-    ConvertIntToDecimalStringN(gStringVar1, gSafariZoneStepCounter, STR_CONV_MODE_LEFT_ALIGN, 3);
     Usm_PrintText(winId, FONT_SMALL, 10, 1, sUsmWinFontColors[FONT_WHITE], gStringVar1);
 
     u32 len = GetStringWidth(FONT_SMALL, gStringVar1, 0) + 12;
 
     BlitBitmapToWindow(winId, sUsmBallGfx, len, 5, 8, 8);
-    ConvertIntToDecimalStringN(gStringVar2, gNumSafariBalls, STR_CONV_MODE_LEFT_ALIGN, 2);
     Usm_PrintText(winId, FONT_SMALL, len + 8, 1, sUsmWinFontColors[FONT_WHITE], gStringVar2);
     CopyWindowToVram(winId, COPYWIN_FULL);
 }
@@ -822,6 +820,8 @@ static struct WindowTemplate Usm_GetDynamicWinTemplate(enum Usm_Windows win)
     case USM_WIN_HINTS:
         if (!GetSafariZoneFlag() && !Usm_IsPlayerInBattlePyramid())
             templ.tilemapLeft = 11;
+        else
+            return templ;
     default:
         return templ;
     }

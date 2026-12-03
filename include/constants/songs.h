@@ -276,25 +276,24 @@
 #define SE_PIKE_CURTAIN_CLOSE       267 // SE_CURTAIN
 #define SE_PIKE_CURTAIN_OPEN        268 // SE_CURTAIN1
 #define SE_SUDOWOODO_SHAKE          269 // SE_USSOKI
-#define MUS_HG_VS_HO_OH             350
-#define MUS_DP_DEX_RATING           351
-#define MUS_HG_FOLLOW_ME_1          352
+
+#define START_MUS                   350
 
 // Music
 #define MUS_DP_VICTORY_WILD         353
 #define MUS_DP_VICTORY_GYM_LEADER   354
 #define MUS_DP_VICTORY_CHAMPION     355
 #define MUS_DP_CAUGHT_INTRO         356
-#define MUS_DP_DAWN                 357
-#define MUS_DP_CONTEST              358
+#define MUS_DP_DAWN                 360
+#define MUS_DP_CONTEST              357
 #define MUS_DP_CONTEST_RESULTS      359
-#define MUS_DP_CONTEST_WINNER       360
-#define MUS_DP_TV_BROADCAST         361
+#define MUS_DP_CONTEST_WINNER       358
+#define MUS_DP_TV_BROADCAST         476
 #define MUS_DP_CREDITS              362
 #define MUS_DP_CYCLING              363
-#define MUS_DP_ROUTE203_DAY         364
-#define MUS_VS_SINGULARITY_GRUNT    365
-#define MUS_ENCOUNTER_RIVAL         366
+#define MUS_DP_ROUTE203_DAY         361
+#define MUS_VS_SINGULARITY_GRUNT    393
+#define MUS_ENCOUNTER_RIVAL         365
 #define MUS_DP_LEVEL_UP             367
 #define MUS_DP_HEAL                 368
 #define MUS_DP_OBTAIN_BADGE         369
@@ -311,21 +310,21 @@
 #define MUS_DP_ENCOUNTER_SAILOR     380
 #define MUS_DP_ENCOUNTER_SUSPICIOUS 381
 #define MUS_DP_ENCOUNTER_TWINS      382
-#define MUS_UNICORN_LAB             383
-#define MUS_ALBATROSS_TOWN          384
-#define MUS_CORBANEW_CITY           385
+#define MUS_UNICORN_LAB             384
+#define MUS_ALBATROSS_TOWN          350
+#define MUS_CORBANEW_CITY           352
 #define MUS_DP_EVOLUTION            386
 #define MUS_DP_OBTAIN_BERRY         387
 #define MUS_DP_LEGEND_APPEARS       388
 #define MUS_DP_SLOTS_JACKPOT        389
 #define MUS_DP_SLOTS_WIN            390
 #define MUS_DP_TV_END               391
-#define MUS_JORIDAN_CITY            392
-#define MUS_VS_BANJIME_LEGEND       393
-#define MUS_QUITE_GRAVEYARD         394
-#define MUS_QUITE_TOWN              395
-#define MUS_CORBAN_ISLES            396
-#define MUS_VS_SINGULARITY_BOSS     397
+#define MUS_JORIDAN_CITY            364
+#define MUS_VS_BANJIME_LEGEND       385
+#define MUS_QUITE_GRAVEYARD         366
+#define MUS_QUITE_TOWN              383
+#define MUS_CORBAN_ISLES            351
+#define MUS_VS_SINGULARITY_BOSS     392
 #define MUS_DP_GYM                  400
 #define MUS_DP_HALL_OF_FAME         402
 #define MUS_DP_ENCOUNTER_ACE_TRAINER 404
@@ -437,6 +436,11 @@
 #define MUS_ROUTE_631               652
 #define MUS_BLOOMNGROVE_FOREST      653
 #define MUS_VS_BANJIME_TAINER       654
+#define MUS_HG_VS_HO_OH             619
+#define MUS_DP_DEX_RATING           529
+#define MUS_HG_FOLLOW_ME_1          609
+
+#define END_MUS                     660
 
 #define MUS_ROUTE118                0x7FFF  // Map is split into 2 music sections. controlled by GetCurrLocationDefaultMusic().
 
