@@ -108,6 +108,7 @@ enum ProtectMethod
     PROTECT_QUICK_GUARD,
     PROTECT_CRAFTY_SHIELD,
     PROTECT_MAT_BLOCK,
+    PROTECT_FIELD_OF_REEDS,
 };
 
 enum TerrainGroundCheck

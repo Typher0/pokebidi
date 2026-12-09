@@ -903,7 +903,7 @@ static void PlayerNotOnBikeMoving(enum Direction direction, u16 heldKeys)
         else
         {
             // speed 2 is fast, same speed as running
-            PlayerWalkFaster(direction);
+            PlayerWalkFast(direction);
         }
         return;
     }
@@ -1528,12 +1528,6 @@ u8 PlayerGetElevation(void)
     return gObjectEvents[gPlayerAvatar.objectEventId].previousElevation;
 }
 
-// unused
-void MovePlayerToMapCoords(s16 x, s16 y)
-{
-    MoveObjectEventToMapCoords(&gObjectEvents[gPlayerAvatar.objectEventId], x, y);
-}
-
 u8 TestPlayerAvatarFlags(u8 flag)
 {
     return gPlayerAvatar.flags & flag;
@@ -1599,14 +1593,14 @@ enum Gender GetPlayerAvatarGenderByGraphicsId(u16 gfxId)
 {
     switch (gfxId)
     {
-    case OBJ_EVENT_GFX_DAWN_NORMAL:
-    case OBJ_EVENT_GFX_DAWN_MACH_BIKE:
-    case OBJ_EVENT_GFX_DAWN_ACRO_BIKE:
-    case OBJ_EVENT_GFX_DAWN_SURFING:
-    case OBJ_EVENT_GFX_DAWN_FIELD_MOVE:
-    case OBJ_EVENT_GFX_DAWN_UNDERWATER:
-    case OBJ_EVENT_GFX_DAWN_FISHING:
-    case OBJ_EVENT_GFX_DAWN_WATERING:
+    case OBJ_EVENT_GFX_MAY_NORMAL:
+    case OBJ_EVENT_GFX_MAY_MACH_BIKE:
+    case OBJ_EVENT_GFX_MAY_ACRO_BIKE:
+    case OBJ_EVENT_GFX_MAY_SURFING:
+    case OBJ_EVENT_GFX_MAY_FIELD_MOVE:
+    case OBJ_EVENT_GFX_MAY_UNDERWATER:
+    case OBJ_EVENT_GFX_MAY_FISHING:
+    case OBJ_EVENT_GFX_MAY_WATERING:
     case OBJ_EVENT_GFX_GREEN_NORMAL:
     case OBJ_EVENT_GFX_GREEN_BIKE:
     case OBJ_EVENT_GFX_GREEN_SURF:
@@ -2254,6 +2248,7 @@ bool8 ObjectMovingOnRockStairs(struct ObjectEvent *objectEvent, enum Direction d
             // directionOverwrite is only used for sideways stairs motion
             if (objectEvent->directionOverwrite)
                 return TRUE;
+            return FALSE;
         default:
             return FALSE;
         }
