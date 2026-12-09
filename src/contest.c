@@ -1884,6 +1884,8 @@ static void Task_DoAppeals(u8 taskId)
             SetMoveSpecificAnimData(eContest.currentContestant);
             SetMoveAnimAttackerData(eContest.currentContestant);
             SetMoveTargetPosition(move);
+            gBattleAnimAttacker = gBattlerAttacker;
+            gBattleAnimTarget = gBattlerTarget;
             DoMoveAnim(move);
             gTasks[taskId].tState = APPEALSTATE_WAIT_MOVE_ANIM;
         }

@@ -3615,7 +3615,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 gBattleScripting.battler = GetPartnerBattler(battler);
                 if (IsBattlerAlive(gBattleScripting.battler)
                  && gBattleMons[gBattleScripting.battler].status1 & STATUS1_ANY
-                 && RandomPercentage(RNG_HEALER, 30))
+                 && RandomPercentage(RNG_HEALER, GetConfig(B_HEALER) >= GEN_CHAMPIONS ? 50 : 30))
                 {
                     BattleScriptCall(BattleScript_HealerActivates);
                     effect++;
@@ -10415,7 +10415,7 @@ bool32 ItemHealMonVolatile(enum BattlerId battler, enum Item itemId)
 {
     bool32 statusChanged = FALSE;
     const u8 *effect = GetItemEffect(itemId);
-    if (effect[3] & ITEM3_STATUS_ALL)
+    if (effect[3] == ITEM3_STATUS_ALL)
     {
         statusChanged = (gBattleMons[battler].volatiles.infatuation || gBattleMons[battler].volatiles.confusionTimer > 0);
         gBattleMons[battler].volatiles.infatuation = 0;
@@ -10952,6 +10952,7 @@ void RemoveAbilityFlags(enum BattlerId battler)
 {
     gBattleMons[battler].volatiles.unburdenActive = FALSE;
     gBattleMons[battler].volatiles.traceActivated = FALSE;
+    gBattleMons[battler].volatiles.usedProteanLibero = FALSE;
 
     switch (GetBattlerAbility(battler))
     {
