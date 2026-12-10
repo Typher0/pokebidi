@@ -357,7 +357,7 @@ LittlerootTown_UnicornLab_EventScript_TimeToLeave::
 	waitmovement 
 	msgbox LittlerootTown_UnicornLab_Text_AmeliaPokeBalls, MSGBOX_DEFAULT
 	closemessage
-	giveitem ITEM_POKE_BALL, 5
+	giveitem ITEM_POKE_BALL, 20
 	msgbox LittlerootTown_UnicornLab_Text_AmeliaLeave, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_UNICORN_LAB_SEAN, LittlerootTown_UnicornLab_Movement_UnicornLeaves
@@ -711,8 +711,8 @@ LittlerootTown_UnicornLab_Text_UnicornDips:
 	.string "See you later!$"
 
 LittlerootTown_UnicornLab_Text_SeanLeave:
-	.string "Sean: We better get going, too. I\p"
-	.string "think I'm going to go to Papillys\n"
+	.string "Sean: We better get going, too.\p"
+	.string "I think I'm going to go to Papillys\n"
 	.string "City to toughen up at the gym.$"
 
 LittlerootTown_UnicornLab_Text_AmeliaPokeBalls:

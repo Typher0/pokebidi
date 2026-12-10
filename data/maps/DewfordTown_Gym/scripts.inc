@@ -65,6 +65,8 @@ DewfordTown_Gym_EventScript_MirrorButton4::
     
 DewfordTown_Gym_EventScript_MirrorGateOpened::
     special DrawWholeMapView
+    playse SE_SWITCH
+    delay 10
     playse SE_UNLOCK
     goto_if_unset FLAG_TEMP_1, DewfordTown_Gym_EventScript_MirrorButtonDone
     goto_if_unset FLAG_TEMP_2, DewfordTown_Gym_EventScript_MirrorButtonDone
