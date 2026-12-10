@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 72,
+        "cropEnd": 28553,
+        "cropStart": 619,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 15.54,
+        "loopEnd": 0,
+        "loopOn": false,
+        "loopStart": 0,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "C:/Users/weavi/Downloads/Kawai-K11-Low-Cuica.wav",
+        "sf2Zone": -1,
+        "sha256": "ad9250fe804e0f16f8072d6f6a52806e6d347dec72c4c9783f5b20389effdc84"
+    },
+    "version": 1
+}

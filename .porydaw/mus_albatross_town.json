@@ -1,0 +1,51 @@
+{
+    "view": {
+        "editCursorTick": 0,
+        "emptyLanes": [
+            {
+                "cc": 7,
+                "track": 0
+            },
+            {
+                "cc": 7,
+                "track": 2
+            },
+            {
+                "cc": 7,
+                "track": 3
+            },
+            {
+                "cc": 7,
+                "track": 4
+            },
+            {
+                "cc": 7,
+                "track": 5
+            },
+            {
+                "cc": 7,
+                "track": 6
+            },
+            {
+                "cc": 7,
+                "track": 8
+            }
+        ],
+        "eventList": false,
+        "gridMinDenom": 0,
+        "gridTriplet": false,
+        "keyHeight": 12,
+        "laneHeight": 48,
+        "laneHeights": {
+            "cc:2:10": 36
+        },
+        "pxPerBeat": 9.085502023836202,
+        "scrollPx": 0,
+        "scrollY": 734,
+        "selectedTrack": 0,
+        "splitter": [
+            802,
+            150
+        ]
+    }
+}

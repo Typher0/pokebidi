@@ -1,0 +1,40 @@
+{
+    "view": {
+        "editCursorTick": 0,
+        "emptyLanes": [
+            {
+                "cc": 10,
+                "track": 1
+            },
+            {
+                "cc": 10,
+                "track": 2
+            },
+            {
+                "cc": 10,
+                "track": 3
+            },
+            {
+                "cc": 10,
+                "track": 4
+            },
+            {
+                "cc": 10,
+                "track": 0
+            }
+        ],
+        "eventList": false,
+        "gridMinDenom": 0,
+        "gridTriplet": false,
+        "keyHeight": 12,
+        "laneHeight": 48,
+        "pxPerBeat": 6.340449653282165,
+        "scrollPx": 0,
+        "scrollY": 582.8125,
+        "selectedTrack": 0,
+        "splitter": [
+            802,
+            150
+        ]
+    }
+}

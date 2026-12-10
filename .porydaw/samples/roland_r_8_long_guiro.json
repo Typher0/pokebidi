@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 60,
+        "cropEnd": 16189,
+        "cropStart": 0,
+        "crossfadeOn": true,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 15315,
+        "loopOn": false,
+        "loopStart": 8,
+        "normalizeMode": 0,
+        "targetRate": 10512
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "C:/Users/weavi/Downloads/Roland-R-8-Long-Guiro.wav",
+        "sf2Zone": -1,
+        "sha256": "93ba5c64578699010ab4d900f5c2bbe010773a0a245e4b2779813344f5e6399c"
+    },
+    "version": 1
+}
