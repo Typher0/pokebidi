@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 67,
+        "cropEnd": 4732,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 4731,
+        "loopOn": true,
+        "loopStart": 2048,
+        "normalizeMode": 0,
+        "targetRate": 10345
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/hg_shamiseng4.aif",
+        "sf2Zone": -1,
+        "sha256": "7a5d3a27d3115ae5f8f6bc785fd3d68ba55c20efdd9c8b79ec92506deec1f8f5"
+    },
+    "version": 1
+}

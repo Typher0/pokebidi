@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 48,
+        "cropEnd": 6400,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 6399,
+        "loopOn": true,
+        "loopStart": 4727,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_banjo48.aif",
+        "sf2Zone": -1,
+        "sha256": "9ac2f31a6558515daf925384316a0d3ba0b2941f24fd491f036de709a390039b"
+    },
+    "version": 1
+}

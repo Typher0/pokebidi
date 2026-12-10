@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 60,
+        "cropEnd": 3223,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 3222,
+        "loopOn": true,
+        "loopStart": 1074,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_ridecynbal.aif",
+        "sf2Zone": -1,
+        "sha256": "e6e16fc45b6c6ab73b07db6c4216854f387db64db43ebfe3b14b73d6606a2976"
+    },
+    "version": 1
+}

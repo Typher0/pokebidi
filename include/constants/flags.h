@@ -53,7 +53,7 @@
 
 #define FLAG_ZEPHYR_GENTLEMAN  0x20 // Flag that determines whether the Zephyr Gentleman has returned to his wife in Papilys or not
 #define FLAG_RECEIVED_LETTER    0x21 // Flag for Letter Item in Zephyr Town
-#define FLAG_UNUSED_0x022    0x22 // Unused Flag
+#define FLAG_DEWFORD_GYM_MIRROR_DONE    0x22 // Unused Flag
 #define FLAG_UNUSED_0x023    0x23 // Unused Flag
 #define FLAG_UNUSED_0x024    0x24 // Unused Flag
 #define FLAG_UNUSED_0x025    0x25 // Unused Flag
@@ -1400,7 +1400,7 @@
 // Sets abnormal weather on maps that check for it
 #define FLAG_SYS_WEATHER_CTRL                       (SYSTEM_FLAGS + 0x2A)
 #define FLAG_SYS_CYCLING_ROAD                       (SYSTEM_FLAGS + 0x2B)
-#define FLAG_SYS_SAFARI_MODE                        (SYSTEM_FLAGS + 0x2C)
+#define FLAG_SYS_SAFARI_MODE                        (SYSTEM_FLAGS + 0x2C) // Unused Flag
 #define FLAG_SYS_CRUISE_MODE                        (SYSTEM_FLAGS + 0x2D)
 
 #define FLAG_UNUSED_0x88E                           (SYSTEM_FLAGS + 0x2E) // Unused Flag

@@ -73,6 +73,7 @@
 #include "constants/party_menu.h"
 #include "constants/battle_frontier.h"
 #include "constants/weather.h"
+#include "constants/metatile_behaviors.h"
 #include "constants/metatile_labels.h"
 #include "constants/rgb.h"
 #include "palette.h"
@@ -536,7 +537,7 @@ u8 GetLinkPartnerNames(void)
     {
         if (myLinkPlayerNumber != i)
         {
-            StringCopy(gTVStringVarPtrs[j], gLinkPlayers[i].name);
+            StringCopy(GetStringVar(j), gLinkPlayers[i].name);
             j++;
         }
     }
@@ -1362,6 +1363,7 @@ void SpawnCameraObject(void)
                                                   gSaveBlock1Ptr->pos.y + MAP_OFFSET,
                                                   ELEVATION_DEFAULT);
     gObjectEvents[obj].invisible = TRUE;
+	gObjectEvents[obj].disableFloorGroundEffects = TRUE;
     CameraObjectSetFollowedSpriteId(gObjectEvents[obj].spriteId);
 }
 
@@ -1488,7 +1490,7 @@ void GiveLeadMonEffortRibbon(void)
     ribbonSet = TRUE;
     leadMon = &gParties[B_TRAINER_PLAYER][GetLeadMonIndex()];
     SetMonData(leadMon, MON_DATA_EFFORT_RIBBON, &ribbonSet);
-    if (GetRibbonCount(leadMon) > NUM_CUTIES_RIBBONS)
+    if (GetMonData(leadMon, MON_DATA_RIBBON_COUNT) > NUM_CUTIES_RIBBONS)
         TryPutSpotTheCutiesOnAir(leadMon, MON_DATA_EFFORT_RIBBON);
 }
 
@@ -1627,13 +1629,11 @@ void SetRoute123Weather(void)
 
 u8 GetLeadMonIndex(void)
 {
-    u8 i;
-    u8 partyCount = CalculatePlayerPartyCount();
-    for (i = 0; i < partyCount; i++)
+    u32 partyCount = CalculatePlayerPartyCount();
+    for (enum PartySlot slot = 0; slot < partyCount; slot++)
     {
-        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES_OR_EGG) != SPECIES_EGG
-         && GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES_OR_EGG) != SPECIES_NONE)
-            return i;
+        if (IsMonValidForBattle(&gParties[B_TRAINER_PLAYER][slot]))
+            return slot;
     }
     return 0;
 }
@@ -1641,12 +1641,6 @@ u8 GetLeadMonIndex(void)
 enum Species ScriptGetPartyMonSpecies(void)
 {
     return GetMonData(&gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004], MON_DATA_SPECIES_OR_EGG, NULL);
-}
-
-enum Species ScriptGetSelectedMonSpecies(void)
-{
-    struct BoxPokemon *boxmon = GetSelectedBoxMonFromPcOrParty();
-    return GetBoxMonData(boxmon, MON_DATA_SPECIES_OR_EGG);
 }
 
 // Removed for Emerald
@@ -4531,7 +4525,7 @@ static void Task_LearnMove(u8 taskId)
 
 void CanTeachMoveBoxMon(void)
 {
-    if (gSpecialVar_0x8004 == PARTY_NOTHING_CHOSEN)
+    if (gSpecialVar_0x8004 == PARTY_SLOT_CANCEL)
     {
         // We want to wait one frame before using ScriptContext_Enable() or the game freezes
         CreateTask(UIEndTask, 1);
@@ -4596,7 +4590,7 @@ void SetHiddenNature(void)
 
 void SetAbility(void)
 {
-    u32 ability = gSpecialVar_Result;
+    enum Ability ability = gSpecialVar_Result;
     SetMonData(&gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004], MON_DATA_ABILITY_NUM, &ability);
 }
 
@@ -4648,7 +4642,8 @@ bool8 CapeBrinkGetMoveToTeachLeadPokemon(void)
     //   8007 = Index of lead mon
     //   to specialvar = whether a move can be taught in the first place
     u8 i, leadMonSlot, moveCount = 0;
-    u16 moveId, tutorFlag;
+    enum Move moveId;
+    u16 tutorFlag;
     struct Pokemon *leadMon;
 
     leadMonSlot = GetLeadMonIndex();
@@ -5548,14 +5543,6 @@ static void Task_CancelPokemonLeagueLightingEffect(u8 taskId)
     }
 }
 
-void StopPokemonLeagueLightingEffectTask(void)
-{
-    if (FuncIsActiveTask(Task_RunPokemonLeagueLightingEffect) == TRUE)
-    {
-        DestroyTask(FindTaskIdByFunc(Task_RunPokemonLeagueLightingEffect));
-    }
-}
-
 /*
  * Determines which of Lorelei's doll collection to show
  * based on how many times you've entered the Hall of Fame.
@@ -5778,4 +5765,59 @@ bool8 CheckAddCoins(void)
         return FALSE;
     else
         return TRUE;
+}
+
+#define MIRROR_NPC_LOCALID  9   // local id from map.json
+
+static void Task_MirrorButtonWatcher(u8 taskId)
+{
+    s16 *data = gTasks[taskId].data;   // data[0], data[1] = last reported tile
+    struct ObjectEvent *npc;
+    u8 npcId;
+    s16 x, y;
+
+    // Left the map: stop
+    if (gSaveBlock1Ptr->location.mapGroup != MAP_GROUP(MAP_DEWFORD_TOWN_GYM)
+     || gSaveBlock1Ptr->location.mapNum != MAP_NUM(MAP_DEWFORD_TOWN_GYM))
+    {
+        DestroyTask(taskId);
+        return;
+    }
+
+    if (TryGetObjectEventIdByLocalIdAndMap(MIRROR_NPC_LOCALID,
+            gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &npcId))
+        return;
+
+    npc = &gObjectEvents[npcId];
+    if (npc->heldMovementActive || npc->singleMovementActive)
+        return;   // wait for the step to finish
+
+    x = npc->currentCoords.x;
+    y = npc->currentCoords.y;
+
+    if (MapGridGetMetatileBehaviorAt(x, y) != MB_MIRROR_BUTTON)
+    {
+        data[0] = data[1] = -1;   // off a button: re-arm
+        return;
+    }
+
+    if (x == data[0] && y == data[1])
+        return;                   // already reported this arrival
+
+    data[0] = x;
+    data[1] = y;
+    // Porymap coords, encoded as x*100 + y so a script switch can read it
+    VarSet(VAR_TEMP_2, (x - MAP_OFFSET) * 100 + (y - MAP_OFFSET));
+    VarSet(VAR_TEMP_1, 1);        // raise the trigger
+}
+
+void StartMirrorButtonWatcher(void)
+{
+    u8 taskId;
+
+    if (FuncIsActiveTask(Task_MirrorButtonWatcher))
+        return;
+    taskId = CreateTask(Task_MirrorButtonWatcher, 80);
+    gTasks[taskId].data[0] = -1;
+    gTasks[taskId].data[1] = -1;
 }

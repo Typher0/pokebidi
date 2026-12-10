@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 60,
+        "cropEnd": 1421,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 1419,
+        "loopOn": true,
+        "loopStart": 654,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/hg_012bsne2.aif",
+        "sf2Zone": -1,
+        "sha256": "4fa60371f6dc4caef094b5a6b7b92f9364b5ba147bcf3f14a82c5ece97fd084f"
+    },
+    "version": 1
+}

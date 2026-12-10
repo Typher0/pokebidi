@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 65,
+        "cropEnd": 4849,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 0,
+        "loopOn": false,
+        "loopStart": 0,
+        "normalizeMode": 0,
+        "targetRate": 11500
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_africa_dr_16.aif",
+        "sf2Zone": -1,
+        "sha256": "6c74d820d432a8b918ae4c77cd87bba956dea329dad3645bb66e9d3018521683"
+    },
+    "version": 1
+}

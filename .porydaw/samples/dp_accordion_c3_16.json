@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 60,
+        "cropEnd": 3412,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 3411,
+        "loopOn": true,
+        "loopStart": 1806,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_accordion_c3_16.aif",
+        "sf2Zone": -1,
+        "sha256": "f094aeeb1d8d6ec684dfae9f002696f67a01f683caf3d12a92ed185ba6e39448"
+    },
+    "version": 1
+}

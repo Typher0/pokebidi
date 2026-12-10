@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 36,
+        "cropEnd": 1082,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 0,
+        "loopOn": false,
+        "loopStart": 0,
+        "normalizeMode": 0,
+        "targetRate": 8000
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_synthkick.aif",
+        "sf2Zone": -1,
+        "sha256": "06f27438c939914099378429cf5f5cda04dce8ba821d4c801c28dbc24258d2ff"
+    },
+    "version": 1
+}

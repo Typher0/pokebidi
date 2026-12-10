@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 60,
+        "cropEnd": 2544,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 2543,
+        "loopOn": true,
+        "loopStart": 876,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/hg_025clarig3.aif",
+        "sf2Zone": -1,
+        "sha256": "c6017a7f2e7dc47666bbc5070ec3a7cd331765e17534b736ccaff932a462d652"
+    },
+    "version": 1
+}

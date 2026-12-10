@@ -391,20 +391,20 @@ gSongTable::
     song mus_dp_encounter_twins, MUSIC_PLAYER_BGM, 0
     song mus_unicorn_lab, MUSIC_PLAYER_BGM, 0
     song mus_albatross_town, MUSIC_PLAYER_BGM, 0
-    song mus_dummy, MUSIC_PLAYER_BGM, 0
+    song mus_corbanew_city, MUSIC_PLAYER_BGM, 0
     song mus_dp_evolution, MUSIC_PLAYER_BGM, 0
     song mus_dp_obtain_berry, MUSIC_PLAYER_SE2, 2
     song mus_dp_legend_appears, MUSIC_PLAYER_SE2, 2
     song mus_dp_slots_jackpot, MUSIC_PLAYER_SE2, 2
     song mus_dp_slots_win, MUSIC_PLAYER_SE2, 2
     song mus_dp_tv_end, MUSIC_PLAYER_SE2, 2
-    song mus_dummy, MUSIC_PLAYER_BGM, 0
-    song mus_dummy, MUSIC_PLAYER_BGM, 0
-    song mus_dummy, MUSIC_PLAYER_BGM, 0
-    song mus_dummy, MUSIC_PLAYER_BGM, 0
-    song mus_dummy, MUSIC_PLAYER_BGM, 0
-    song mus_dummy, MUSIC_PLAYER_BGM, 0
-    song mus_dummy, MUSIC_PLAYER_BGM, 0
+    song mus_joridan_city, MUSIC_PLAYER_BGM, 0
+    song mus_vs_banjime_legend, MUSIC_PLAYER_BGM, 0
+    song mus_quite_graveyard, MUSIC_PLAYER_BGM, 0
+    song mus_quite_town, MUSIC_PLAYER_BGM, 0
+    song mus_corban_isles, MUSIC_PLAYER_BGM, 0
+    song mus_vs_singularity_boss, MUSIC_PLAYER_BGM, 0
+    song mus_demburr_city, MUSIC_PLAYER_BGM, 0
     song mus_dummy, MUSIC_PLAYER_BGM, 0
     song mus_dp_gym, MUSIC_PLAYER_BGM, 0
     song mus_dummy, MUSIC_PLAYER_BGM, 0

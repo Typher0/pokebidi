@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 60,
+        "cropEnd": 2950,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 2949,
+        "loopOn": true,
+        "loopStart": 1237,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_harmonica_c3_16.aif",
+        "sf2Zone": -1,
+        "sha256": "179c2868d912130358c0b94a645621cef37e2cad8205990e5d0d267dc428bdaa"
+    },
+    "version": 1
+}

@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 67,
+        "cropEnd": 1700,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 1699,
+        "loopOn": true,
+        "loopStart": 735,
+        "normalizeMode": 0,
+        "targetRate": 6674
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_pic_g4_16.aif",
+        "sf2Zone": -1,
+        "sha256": "16748ae423813c1d1c819ae20e7a322dd62a9ba9b3dbd3dd361e2c1b314541e8"
+    },
+    "version": 1
+}

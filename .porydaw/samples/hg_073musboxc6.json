@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 60,
+        "cropEnd": 3076,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 3075,
+        "loopOn": true,
+        "loopStart": 762,
+        "normalizeMode": 0,
+        "targetRate": 3345
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/hg_073musboxc6.aif",
+        "sf2Zone": -1,
+        "sha256": "9e8589e1042952e4fd32e0bb664f7e212a8ad5194001a5e2386e0f07fff8c76b"
+    },
+    "version": 1
+}

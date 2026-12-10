@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 43,
+        "cropEnd": 4454,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 4453,
+        "loopOn": true,
+        "loopStart": 3022,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_sty_piano_g1_16.aif",
+        "sf2Zone": -1,
+        "sha256": "32141ec4e9f42b3cbc706b3aa9eb03f238c89725d0feb7aeef1046cf71b0355c"
+    },
+    "version": 1
+}

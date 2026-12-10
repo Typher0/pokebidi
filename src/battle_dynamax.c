@@ -28,7 +28,7 @@ struct GMaxMove
 {
     enum Species species;
     enum Type moveType;
-    u16 gmaxMove;
+    enum Move gmaxMove;
 };
 
 static const struct GMaxMove sGMaxMoveTable[] =
@@ -75,24 +75,21 @@ bool32 CanDynamax(enum BattlerId battler)
     enum Species species = GetBattlerVisualSpecies(battler);
     enum HoldEffect holdEffect = GetBattlerHoldEffectIgnoreNegation(battler);
 
-    // Prevents Zigzagoon from dynamaxing in vanilla.
-    if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE && !IsOnPlayerSide(battler))
+    if (!HasAnyBattleFlags(BATTLE_TYPE_TRAINER) && !IsOnPlayerSide(battler))
         return FALSE;
 
     // Check if Player has a Dynamax Band.
     if (!TESTING && (GetBattlerPosition(battler) == B_POSITION_PLAYER_LEFT
-        || (!(gBattleTypeFlags & BATTLE_TYPE_MULTI) && GetBattlerPosition(battler) == B_POSITION_PLAYER_RIGHT)))
+        || (!HasAnyBattleFlags(BATTLE_TYPE_MULTI) && GetBattlerPosition(battler) == B_POSITION_PLAYER_RIGHT)))
     {
-        if (!CheckBagHasItem(ITEM_DYNAMAX_BAND, 1))
+        if (!HasPlayerUnlockedGimmick(GIMMICK_DYNAMAX))
             return FALSE;
         if (B_FLAG_DYNAMAX_BATTLE == 0 || (B_FLAG_DYNAMAX_BATTLE != 0 && !FlagGet(B_FLAG_DYNAMAX_BATTLE)))
             return FALSE;
     }
 
     // Check if species isn't allowed to Dynamax.
-    if (GET_BASE_SPECIES_ID(species) == SPECIES_ZACIAN
-        || GET_BASE_SPECIES_ID(species) == SPECIES_ZAMAZENTA
-        || GET_BASE_SPECIES_ID(species) == SPECIES_ETERNATUS)
+    if (gSpeciesInfo[species].isDynamaxBanned)
         return FALSE;
 
     // Check if Trainer has already Dynamaxed.
@@ -112,7 +109,7 @@ bool32 CanDynamax(enum BattlerId battler)
         return FALSE;
 
     // TODO: Cannot Dynamax in a Max Raid if you don't have Dynamax Energy.
-    // if (gBattleTypeFlags & BATTLE_TYPE_RAID && gBattleStruct->raid.dynamaxEnergy != battler)
+    // if (HasAnyBattleFlags(BATTLE_TYPE_RAID) && gBattleStruct->raid.dynamaxEnergy != battler)
     //    return FALSE;
 
     // No checks failed, all set!
@@ -132,70 +129,42 @@ bool32 IsGigantamaxed(enum BattlerId battler)
 void ApplyDynamaxHPMultiplier(struct Pokemon* mon)
 {
     if (HasShedinjaHPHandling(GetMonData(mon, MON_DATA_SPECIES)))
-    {
         return;
-    }
-    else
-    {
-        uq4_12_t multiplier = GetDynamaxLevelHPMultiplier(GetMonData(mon, MON_DATA_DYNAMAX_LEVEL), FALSE);
-        u32 hp = UQ_4_12_TO_INT((GetMonData(mon, MON_DATA_HP) * multiplier) + UQ_4_12_ROUND);
-        u32 maxHP = UQ_4_12_TO_INT((GetMonData(mon, MON_DATA_MAX_HP) * multiplier) + UQ_4_12_ROUND);
-        SetMonData(mon, MON_DATA_HP, &hp);
-        SetMonData(mon, MON_DATA_MAX_HP, &maxHP);
-    }
+
+    uq4_12_t multiplier = GetDynamaxLevelHPMultiplier(GetMonData(mon, MON_DATA_DYNAMAX_LEVEL), FALSE);
+    u32 hp = UQ_4_12_TO_INT((GetMonData(mon, MON_DATA_HP) * multiplier) + UQ_4_12_ROUND);
+    u32 maxHP = UQ_4_12_TO_INT((GetMonData(mon, MON_DATA_MAX_HP) * multiplier) + UQ_4_12_ROUND);
+    SetMonData(mon, MON_DATA_HP, &hp);
+    SetMonData(mon, MON_DATA_MAX_HP, &maxHP);
 }
 
 // Returns the non-Dynamax HP of a Pokemon.
 u32 GetNonDynamaxHP(enum BattlerId battler)
 {
     if (GetActiveGimmick(battler) != GIMMICK_DYNAMAX || HasShedinjaHPHandling(gBattleMons[battler].species))
-    {
         return gBattleMons[battler].hp;
-    }
-    else
-    {
-        struct Pokemon *mon = GetBattlerMon(battler);
-        uq4_12_t mult = GetDynamaxLevelHPMultiplier(GetMonData(mon, MON_DATA_DYNAMAX_LEVEL), TRUE);
-        u32 hp = UQ_4_12_TO_INT((gBattleMons[battler].hp * mult) + UQ_4_12_ROUND);
-        return hp;
-    }
+
+    struct Pokemon *mon = GetBattlerMon(battler);
+    uq4_12_t mult = GetDynamaxLevelHPMultiplier(GetMonData(mon, MON_DATA_DYNAMAX_LEVEL), TRUE);
+    u32 hp = UQ_4_12_TO_INT((gBattleMons[battler].hp * mult) + UQ_4_12_ROUND);
+    return hp;
 }
 
 // Returns the non-Dynamax Max HP of a Pokemon.
 u32 GetNonDynamaxMaxHP(enum BattlerId battler)
 {
     if (GetActiveGimmick(battler) != GIMMICK_DYNAMAX || HasShedinjaHPHandling(gBattleMons[battler].species))
-    {
         return gBattleMons[battler].maxHP;
-    }
-    else
-    {
-        struct Pokemon *mon = GetBattlerMon(battler);
-        uq4_12_t mult = GetDynamaxLevelHPMultiplier(GetMonData(mon, MON_DATA_DYNAMAX_LEVEL), TRUE);
-        u32 maxHP = UQ_4_12_TO_INT((gBattleMons[battler].maxHP * mult) + UQ_4_12_ROUND);
-        return maxHP;
-    }
-}
 
-static void ActivateDynamax_ContinueAfterSlide(void)
-{
-    gBattleResources->battleCallbackStack->size--;
-    gBattleMainFunc = gBattleResources->battleCallbackStack->function[gBattleResources->battleCallbackStack->size];
-    ActivateDynamax(gBattleScripting.battler);
+    struct Pokemon *mon = GetBattlerMon(battler);
+    uq4_12_t mult = GetDynamaxLevelHPMultiplier(GetMonData(mon, MON_DATA_DYNAMAX_LEVEL), TRUE);
+    u32 maxHP = UQ_4_12_TO_INT((gBattleMons[battler].maxHP * mult) + UQ_4_12_ROUND);
+    return maxHP;
 }
 
 // Sets flags used for Dynamaxing and checks Gigantamax forms.
 void ActivateDynamax(enum BattlerId battler)
 {
-    if (ShouldDoTrainerSlide(battler, TRAINER_SLIDE_DYNAMAX))
-    {
-        gBattleScripting.battler = battler;
-        gBattleResources->battleCallbackStack->function[gBattleResources->battleCallbackStack->size++] = gBattleMainFunc;
-        gBattleMainFunc = ActivateDynamax_ContinueAfterSlide;
-
-        BattleScriptPushCursorAndCallback(BattleScript_TrainerSlideMsg);
-        return;
-    }
     // Set appropriate use flags.
     SetActiveGimmick(battler, GIMMICK_DYNAMAX);
     SetGimmickAsActivated(battler, GIMMICK_DYNAMAX);
@@ -204,6 +173,9 @@ void ActivateDynamax(enum BattlerId battler)
     // Substitute is removed upon Dynamaxing.
     gBattleMons[battler].volatiles.substitute = FALSE;
     ClearBehindSubstituteBit(battler);
+
+    // Minimized status is removed upon Dynamaxing.
+    gBattleMons[battler].volatiles.minimize = FALSE;
 
     // Choiced Moves are reset upon Dynamaxing.
     gBattleStruct->choicedMove[battler] = MOVE_NONE;
@@ -236,30 +208,9 @@ void UndoDynamax(enum BattlerId battler)
         TryBattleFormChange(battler, FORM_CHANGE_END_BATTLE, GetBattlerAbility(battler));
 }
 
-// Certain moves are blocked by Max Guard that normally ignore protection.
-bool32 IsMoveBlockedByMaxGuard(enum Move move)
-{
-    switch (move)
-    {
-    case MOVE_BLOCK:
-    case MOVE_FLOWER_SHIELD:
-    case MOVE_GEAR_UP:
-    case MOVE_MAGNETIC_FLUX:
-    case MOVE_PHANTOM_FORCE:
-    case MOVE_PSYCH_UP:
-    case MOVE_SHADOW_FORCE:
-    case MOVE_TEATIME:
-    case MOVE_TRANSFORM:
-        return TRUE;
-    default:
-        return FALSE;
-    }
-}
-
 static enum Move GetTypeBasedMaxMove(enum BattlerId battler, enum Type type)
 {
     // Gigantamax check
-    u32 i;
     enum Species species = gBattleMons[battler].species;
     enum Species targetSpecies = species;
     enum Ability ability = GetBattlerAbility(battler);
@@ -272,7 +223,7 @@ static enum Move GetTypeBasedMaxMove(enum BattlerId battler, enum Type type)
 
     if (gSpeciesInfo[species].isGigantamax)
     {
-        for (i = 0; i < ARRAY_COUNT(sGMaxMoveTable); i++)
+        for (u32 i = 0; i < ARRAY_COUNT(sGMaxMoveTable); i++)
         {
             if (sGMaxMoveTable[i].species == species && sGMaxMoveTable[i].moveType == type)
                 return sGMaxMoveTable[i].gmaxMove;
@@ -289,25 +240,19 @@ static enum Move GetTypeBasedMaxMove(enum BattlerId battler, enum Type type)
 enum Move GetMaxMove(enum BattlerId battler, enum Move baseMove)
 {
     enum Type moveType;
-    SetTypeBeforeUsingMove(baseMove, battler);
+    SetTypeBeforeUsingMove(baseMove, battler, GetBattlerAbility(battler), GetBattlerHoldEffect(battler));
     moveType = GetBattleMoveType(baseMove);
 
     if (baseMove == MOVE_NONE) // for move display
-    {
         return MOVE_NONE;
-    }
-    else if (baseMove == MOVE_STRUGGLE)
-    {
+
+    if (baseMove == MOVE_STRUGGLE)
         return MOVE_STRUGGLE;
-    }
-    else if (GetMoveCategory(baseMove) == DAMAGE_CATEGORY_STATUS)
-    {
+
+    if (GetMoveCategory(baseMove) == DAMAGE_CATEGORY_STATUS)
         return MOVE_MAX_GUARD;
-    }
-    else
-    {
-        return GetTypeBasedMaxMove(battler, moveType);
-    }
+
+    return GetTypeBasedMaxMove(battler, moveType);
 }
 
 // First value is for Fighting, Poison and Multi-Attack. The second is for everything else.

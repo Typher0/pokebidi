@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 48,
+        "cropEnd": 3609,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 0,
+        "loopOn": false,
+        "loopStart": 0,
+        "normalizeMode": 0,
+        "targetRate": 11000
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/hg_128jdruml.aif",
+        "sf2Zone": -1,
+        "sha256": "4c59e1ed6578683a73eee8dc60a1c3f6bc66667eab57bea50e37499d7daaabaf"
+    },
+    "version": 1
+}

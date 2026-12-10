@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 48,
+        "cropEnd": 3923,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 3922,
+        "loopOn": true,
+        "loopStart": 2581,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_trinitypiano48.aif",
+        "sf2Zone": -1,
+        "sha256": "bdb3bd20ae6a308626dc0deda9469bc16c359837cc42139644a4f0fd477416c1"
+    },
+    "version": 1
+}

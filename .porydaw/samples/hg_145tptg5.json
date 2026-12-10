@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 79,
+        "cropEnd": 8230,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 8229,
+        "loopOn": true,
+        "loopStart": 4057,
+        "normalizeMode": 0,
+        "targetRate": 4465
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/hg_145tptg5.aif",
+        "sf2Zone": -1,
+        "sha256": "5b9d24d5640e028bd6e0e3f5cd35de977b1f22b1f13627044b9458577e753b32"
+    },
+    "version": 1
+}

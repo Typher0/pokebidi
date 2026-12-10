@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 60,
+        "cropEnd": 2062,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 2060,
+        "loopOn": true,
+        "loopStart": 684,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/hg_102pizzg2.aif",
+        "sf2Zone": -1,
+        "sha256": "6216ecbfa992dd041bcb51f2ac36057c6fbd09474353fa7260df856fcaa5ef92"
+    },
+    "version": 1
+}

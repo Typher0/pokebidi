@@ -6,6 +6,7 @@
 #include "decompress.h"
 #include "gpu_regs.h"
 #include "graphics.h"
+#include "item_icon.h"
 #include "main.h"
 #include "math_util.h"
 #include "palette.h"
@@ -4020,12 +4021,9 @@ static void AnimConstrictBinding(struct Sprite *sprite)
 
 static void AnimConstrictBinding_Step1(struct Sprite *sprite)
 {
-    u8 UNUSED spriteId;
-
     if ((u16)gBattleAnimArgs[7] == 0xFFFF)
     {
         sprite->affineAnimPaused = 0;
-        spriteId = GetAnimBattlerSpriteId(ANIM_TARGET);
         sprite->data[0] = 0x100;
         sprite->callback = AnimConstrictBinding_Step2;
     }
@@ -4033,7 +4031,6 @@ static void AnimConstrictBinding_Step1(struct Sprite *sprite)
 
 static void AnimConstrictBinding_Step2(struct Sprite *sprite)
 {
-    u8 UNUSED spriteId = GetAnimBattlerSpriteId(ANIM_TARGET);
     if (!sprite->data[2])
         sprite->data[0] += 11;
     else
@@ -4372,6 +4369,30 @@ static void AnimKnockOffItem(struct Sprite *sprite)
     }
 }
 
+void AnimTask_KnockOffItem(u8 taskId)
+{
+    u8 iconSpriteId = AddItemIconSprite(ANIM_TAG_ITEM_BAG, ANIM_TAG_ITEM_BAG, gLastUsedItem);
+
+    if (iconSpriteId != MAX_SPRITES)
+    {
+        struct Sprite* sprite = &gSprites[iconSpriteId];
+        sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X);
+        sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y) + (GetBattlerSpriteCoordAttr(gBattleAnimTarget, BATTLER_COORD_ATTR_HEIGHT) / 2);
+        sprite->oam.priority = 2;
+        sprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
+        sprite->affineAnims = gFallingBagAffineAnimTable;
+        sprite->callback = AnimKnockOffItem;
+
+		CalcCenterToCornerVec(sprite, sprite->oam.shape, sprite->oam.size, sprite->oam.affineMode);
+		InitSpriteAffineAnim(sprite);
+		++gAnimVisualTaskCount;
+    }
+
+    FreeSpriteTilesByTag(ANIM_TAG_ITEM_BAG);
+    FreeSpritePaletteByTag(ANIM_TAG_ITEM_BAG);
+    DestroyAnimVisualTask(taskId);
+}
+
 // Animates a heal particle upward.
 static void AnimPresentHealParticle(struct Sprite *sprite)
 {
@@ -4438,6 +4459,30 @@ static void AnimItemSteal_Step3(struct Sprite *sprite)
         sprite->callback = AnimItemSteal_Step2;
         PlaySE12WithPanning(SE_M_BUBBLE2, BattleAnimAdjustPanning(SOUND_PAN_ATTACKER));
     }
+}
+
+void AnimTask_StealItem(u8 taskId)
+{
+    u8 iconSpriteId = AddItemIconSprite(ANIM_TAG_ITEM_BAG, ANIM_TAG_ITEM_BAG, gLastUsedItem);
+
+    if (iconSpriteId != MAX_SPRITES)
+    {
+        struct Sprite* sprite = &gSprites[iconSpriteId];
+        sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X);
+        sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y) + (GetBattlerSpriteCoordAttr(gBattleAnimTarget, BATTLER_COORD_ATTR_HEIGHT) / 2);
+        sprite->oam.priority = 2;
+        sprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
+        sprite->affineAnims = gFallingBagAffineAnimTable;
+        sprite->callback = AnimItemSteal;
+
+		CalcCenterToCornerVec(sprite, sprite->oam.shape, sprite->oam.size, sprite->oam.affineMode);
+		InitSpriteAffineAnim(sprite);
+		++gAnimVisualTaskCount;
+    }
+
+    DestroyAnimVisualTask(taskId);
+    FreeSpriteTilesByTag(ANIM_TAG_ITEM_BAG);
+    FreeSpritePaletteByTag(ANIM_TAG_ITEM_BAG);
 }
 
 // Moves a bag in a circular motion.
@@ -5837,7 +5882,7 @@ static void AnimTipMon_Step(struct Sprite *sprite)
         sprite->data[5] = 0;
         PrepareBattlerSpriteForRotScale(sprite->data[2], ST_OAM_OBJ_NORMAL);
         sprite->data[0]++;
-        // fall through
+        [[fallthrough]];
     case 1:
         sprite->data[5] += sprite->data[4];
         SetSpriteRotScale(sprite->data[2], 0x100, 0x100, sprite->data[5]);
@@ -6609,41 +6654,6 @@ static void TrySwapStickyWebBattlerId(enum BattlerId battlerAtk, enum BattlerId 
 }
 #undef TRY_SIDE_TIMER_BATTLER_ID_SWAP
 
-static void TrySwapWishBattlerIds(enum BattlerId battlerAtk, enum BattlerId battlerPartner)
-{
-    u32 temp;
-
-    // if used future sight on opposing side, properly track who used it
-    if (gBattleStruct->futureSight[GetBattlerLeftFoe(battlerAtk)].counter > 0
-     || gBattleStruct->futureSight[GetBattlerRightFoe(battlerAtk)].counter > 0)
-    {
-        for (enum BattlerId i = 0; i < gBattlersCount; i++)
-        {
-            if (IsBattlerAlly(i, battlerAtk))
-                continue;   // only on opposing side
-
-            if (gBattleStruct->futureSight[i].battlerIndex == battlerAtk)
-            {
-                // if target was attacked with future sight from us, now they'll be the partner slot
-                gBattleStruct->futureSight[i].battlerIndex = battlerPartner;
-                gBattleStruct->futureSight[i].partyIndex = gBattlerPartyIndexes[battlerPartner];
-                break;
-            }
-            else if (gBattleStruct->futureSight[i].battlerIndex == battlerPartner)
-            {
-                gBattleStruct->futureSight[i].battlerIndex = battlerAtk;
-                gBattleStruct->futureSight[i].partyIndex = gBattlerPartyIndexes[battlerAtk];
-                break;
-            }
-        }
-    }
-
-    // swap wish party indices
-    if (gBattleStruct->wish[battlerAtk].counter > 0
-     || gBattleStruct->wish[battlerPartner].counter > 0)
-        SWAP(gBattleStruct->wish[battlerAtk].partyId, gBattleStruct->wish[battlerPartner].partyId, temp);
-}
-
 static void TrySwapAttractBattlerIds(enum BattlerId battlerAtk, enum BattlerId battlerPartner)
 {
     u32 attractedTo;
@@ -6673,10 +6683,11 @@ static void TrySwapAttractBattlerIds(enum BattlerId battlerAtk, enum BattlerId b
 static void SwapBattlerMoveData(enum BattlerId battler1, enum BattlerId battler2)
 {
     u32 temp;
-    SWAP(gBattleStruct->chosenMovePositions[battler1], gBattleStruct->chosenMovePositions[battler2], temp);
+    enum MoveSlot moveSlotTemp;
+    SWAP(gBattleStruct->chosenMovePositions[battler1], gBattleStruct->chosenMovePositions[battler2], moveSlotTemp);
     SWAP(gChosenMoveByBattler[battler1], gChosenMoveByBattler[battler2], temp);
     SWAP(gBattleStruct->moveTarget[battler1], gBattleStruct->moveTarget[battler2], temp);
-    SWAP(gMoveSelectionCursor[battler1], gMoveSelectionCursor[battler2], temp);
+    SWAP(gMoveSelectionCursor[battler1], gMoveSelectionCursor[battler2], moveSlotTemp);
     SWAP(gLockedMoves[battler1], gLockedMoves[battler2], temp);
 
     // update last moves
@@ -6691,7 +6702,6 @@ static void SwapBattlerMoveData(enum BattlerId battler1, enum BattlerId battler2
 
 static void AnimTask_AllySwitchDataSwap(u8 taskId)
 {
-    enum BattlerId i, j;
     struct Pokemon *party;
     u32 temp;
     enum BattlerId battlerAtk = gBattlerAttacker;
@@ -6722,17 +6732,18 @@ static void AnimTask_AllySwitchDataSwap(u8 taskId)
 
     // Swap turn order, so that all the battlers take action
     SWAP(gChosenActionByBattler[battlerAtk], gChosenActionByBattler[battlerPartner], temp);
-    for (i = 0; i < gBattlersCount; i++)
+    for (u32 turnOrderIndex = 0; turnOrderIndex < gBattlersCount; turnOrderIndex++)
     {
-        if (gBattlerByTurnOrder[i] == battlerAtk || gBattlerByTurnOrder[i] == battlerPartner)
+        if (gBattlerByTurnOrder[turnOrderIndex] == battlerAtk || gBattlerByTurnOrder[turnOrderIndex] == battlerPartner)
         {
-            for (j = i + 1; j < gBattlersCount; j++)
+            u32 otherTurnOrderIndex;
+            for (otherTurnOrderIndex = turnOrderIndex + 1; otherTurnOrderIndex < gBattlersCount; otherTurnOrderIndex++)
             {
-                if (gBattlerByTurnOrder[j] == battlerAtk || gBattlerByTurnOrder[j] == battlerPartner)
+                if (gBattlerByTurnOrder[otherTurnOrderIndex] == battlerAtk || gBattlerByTurnOrder[otherTurnOrderIndex] == battlerPartner)
                     break;
             }
-            SWAP(gBattlerByTurnOrder[i], gBattlerByTurnOrder[j], temp);
-            SWAP(gActionsByTurnOrder[i], gActionsByTurnOrder[j], temp);
+            SWAP(gBattlerByTurnOrder[turnOrderIndex], gBattlerByTurnOrder[otherTurnOrderIndex], temp);
+            SWAP(gActionsByTurnOrder[turnOrderIndex], gActionsByTurnOrder[otherTurnOrderIndex], temp);
             break;
         }
     }
@@ -6742,19 +6753,25 @@ static void AnimTask_AllySwitchDataSwap(u8 taskId)
     SWAP(gBattlerPartyIndexes[battlerAtk], gBattlerPartyIndexes[battlerPartner], temp);
 
     TrySwapStickyWebBattlerId(battlerAtk, battlerPartner);
-    TrySwapWishBattlerIds(battlerAtk, battlerPartner);
+
+    // swap wish party indices
+    if (gBattleStruct->wish[battlerAtk].counter > 0 || gBattleStruct->wish[battlerPartner].counter > 0)
+    {
+        SWAP(gBattleStruct->wish[battlerAtk].partyId, gBattleStruct->wish[battlerPartner].partyId, temp);
+    }
+
     TrySwapAttractBattlerIds(battlerAtk, battlerPartner);
 
     // For Snipe Shot and abilities Stalwart/Propeller Tail - keep the original target.
-    for (i = 0; i < gBattlersCount; i++)
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
     {
-        enum Ability ability = GetBattlerAbility(i);
+        enum Ability ability = GetBattlerAbility(battler);
         // if not targeting a slot that got switched, continue
-        if (!IsBattlerAlly(gBattleStruct->moveTarget[i], battlerAtk))
+        if (!IsBattlerAlly(gBattleStruct->moveTarget[battler], battlerAtk))
             continue;
 
-        if (GetMoveEffect(gChosenMoveByBattler[i]) == EFFECT_SNIPE_SHOT || ability == ABILITY_PROPELLER_TAIL || ability == ABILITY_STALWART)
-            gBattleStruct->moveTarget[i] ^= BIT_FLANK;
+        if (GetMoveEffect(gChosenMoveByBattler[battler]) == EFFECT_SNIPE_SHOT || ability == ABILITY_PROPELLER_TAIL || ability == ABILITY_STALWART)
+            gBattleStruct->moveTarget[battler] ^= BIT_FLANK;
     }
 
     // For some reason the order in which the sprites are created matters. Looks like an issue with the sprite system, potentially with the Sprite Template.

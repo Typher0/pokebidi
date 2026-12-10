@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 77,
+        "cropEnd": 3613,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 3612,
+        "loopOn": true,
+        "loopStart": 1495,
+        "normalizeMode": 0,
+        "targetRate": 5906
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/hg_157xylo1f5.aif",
+        "sf2Zone": -1,
+        "sha256": "5130d4c25a168de3a7a0c38f1d7848132c8825899c274a916d6d4888edb806b0"
+    },
+    "version": 1
+}

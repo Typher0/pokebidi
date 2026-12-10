@@ -1017,22 +1017,15 @@ void AnimTask_CreateSurfWave(u8 taskId)
         AnimLoadCompressedBgTilemapHandleContest(&animBg, gBattleAnimBgTilemap_SurfContest, TRUE);
     }
     AnimLoadCompressedBgGfx(animBg.bgId, gBattleAnimBgImage_Surf, animBg.tilesOffset);
-    switch (cmd->palette)
-    {
-    case ANIM_SURF_PAL_SURF:
-    default:
-        if (B_NEW_SURF_PARTICLE_PALETTE == TRUE)
-            LoadPalette(gBattleAnimSpritePal_NewSurf, BG_PLTT_ID(animBg.paletteId), PLTT_SIZE_4BPP);
-        else
-            LoadPalette(gBattleAnimBgPalette_Surf, BG_PLTT_ID(animBg.paletteId), PLTT_SIZE_4BPP);
-        break;
-    case ANIM_SURF_PAL_MUDDY_WATER:
-        LoadPalette(gBattleAnimBackgroundImageMuddyWater_Pal, BG_PLTT_ID(animBg.paletteId), PLTT_SIZE_4BPP);
-        break;
-    case ANIM_SURF_PAL_SLUDGE_WAVE:
-        LoadPalette(gBattleAnimBgPalette_SludgeWave, BG_PLTT_ID(animBg.paletteId), PLTT_SIZE_4BPP);
-        break;
-    }
+
+    const u16 *const wavePalettes[] = {
+        [ANIM_SURF_PAL_SURF_ORIGINAL] = gBattleAnimBgPalette_Surf,
+        [ANIM_SURF_PAL_MUDDY_WATER]   = gBattleAnimBackgroundImageMuddyWater_Pal,
+        [ANIM_SURF_PAL_SLUDGE_WAVE]   = gBattleAnimBgPalette_SludgeWave,
+        [ANIM_SURF_PAL_SURF_NEW]      = gBattleAnimSpritePal_NewSurf,
+    };
+
+    LoadPalette(wavePalettes[cmd->palette], BG_PLTT_ID(animBg.paletteId), PLTT_SIZE_4BPP);
 
     taskId2 = CreateTask(AnimTask_SurfWaveScanlineEffect, gTasks[taskId].priority + 1);
     gTasks[taskId].data[15] = taskId2;
@@ -1266,6 +1259,7 @@ static void AnimTask_WaterSpoutLaunch_Step(u8 taskId)
     case 0:
         PrepareEruptAnimTaskData(task, task->data[15], 0x100, 0x100, 0xE0, 0x200, 32);
         task->data[0]++;
+        [[fallthrough]];
     case 1:
         if (++task->data[3] > 1)
         {
@@ -1308,6 +1302,7 @@ static void AnimTask_WaterSpoutLaunch_Step(u8 taskId)
     case 4:
         CreateWaterSpoutLaunchDroplets(task, taskId);
         task->data[0]++;
+        [[fallthrough]];
     case 5:
         if (++task->data[3] > 1)
         {
@@ -1403,6 +1398,7 @@ static void AnimSmallWaterOrb(struct Sprite *sprite)
         sprite->data[4] += (sprite->data[1] % 6) * 3;
         sprite->data[5] += (sprite->data[1] % 3) * 3;
         sprite->data[0]++;
+        [[fallthrough]];
     case 1:
         sprite->data[2] += sprite->data[4];
         sprite->data[3] += sprite->data[5];

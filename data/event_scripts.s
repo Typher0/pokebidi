@@ -59,6 +59,7 @@
 #include "constants/random_mon_generation.h"
 #include "constants/rtc.h"
 #include "constants/roulette.h"
+#include "constants/safaris.h"
 #include "constants/script_menu.h"
 #include "constants/seagallop.h"
 #include "constants/secret_bases.h"
@@ -76,6 +77,7 @@
 #include "constants/vars.h"
 #include "constants/weather.h"
 #include "constants/speaker_names.h"
+#include "constants/bxpy.h" 
 	.include "asm/macros.inc"
 	.include "asm/macros/event.inc"
 	.include "constants/constants.inc"
@@ -1748,12 +1750,13 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/battle_frontier.inc"
 	.include "data/scripts/apricorn_tree.inc"
 	.include "data/scripts/wild_encounter.inc"
+	.include "data/scripts/bxpy.inc" 
     .include "data/scripts/honey_tree.inc"
 
-	.include "data/maps/LittlerootTown_SeansHouse/scripts.inc"
+    .include "data/maps/LittlerootTown_SeansHouse/scripts.inc"
 
-	.include "data/maps/LittlerootTown_AmeliasHouse/scripts.inc"
+    .include "data/maps/LittlerootTown_AmeliasHouse/scripts.inc"
 
-	.include "data/maps/Route103_PokemonCenter_1F/scripts.inc"
+    .include "data/maps/Route103_PokemonCenter_1F/scripts.inc"
 
-	.include "data/maps/LittlerootTown_UnicornLab/scripts.inc"
+    .include "data/maps/LittlerootTown_UnicornLab/scripts.inc"

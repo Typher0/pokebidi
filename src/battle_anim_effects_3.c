@@ -2159,7 +2159,7 @@ static void AnimBatonPassPokeball(struct Sprite *sprite)
 
         if (++sprite->data[3] == 5)
             sprite->data[0]++;
-        // fall through
+        [[fallthrough]];
     case 2:
         sprite->data[1] += 96;
         sprite->data[2] += 48;
@@ -2549,12 +2549,6 @@ void AnimTask_TransformMon(u8 taskId)
         DestroyAnimVisualTask(taskId);
         break;
     }
-}
-
-void AnimTask_IsMonInvisible(u8 taskId)
-{
-    gBattleAnimArgs[ARG_RET_ID] = gSprites[gBattlerSpriteIds[gBattleAnimAttacker]].invisible;
-    DestroyAnimVisualTask(taskId);
 }
 
 void AnimTask_MorningSunLightBeam(u8 taskId)
@@ -4071,7 +4065,6 @@ void AnimTask_StatusClearedEffect(u8 taskId)
 {
     StartMonScrollingBgMask(
         taskId,
-        0,
         0x1A0,
         gBattleAnimAttacker,
         gBattleAnimArgs[0],
@@ -4821,6 +4814,7 @@ static void AnimForesightMagnifyingGlass_Step(struct Sprite *sprite)
         {
         default:
             sprite->data[6] = 0;
+            [[fallthrough]];
         case 0:
         case 4:
             x = GetBattlerSpriteCoordAttr(sprite->data[7], BATTLER_COORD_ATTR_RIGHT) - 4;
@@ -4938,9 +4932,6 @@ static void AnimMeteorMashStar_Step(struct Sprite *sprite)
 // arg 4: duration
 static void AnimMeteorMashStar(struct Sprite *sprite)
 {
-    s16 UNUSED y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
-    s16 UNUSED x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
-
     if (IsOnPlayerSide(gBattleAnimTarget) || IsContest())
     {
         sprite->data[0] = sprite->x - gBattleAnimArgs[0];

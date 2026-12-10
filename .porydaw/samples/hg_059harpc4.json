@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 60,
+        "cropEnd": 1309,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 1308,
+        "loopOn": true,
+        "loopStart": 298,
+        "normalizeMode": 0,
+        "targetRate": 5734
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/hg_059harpc4.aif",
+        "sf2Zone": -1,
+        "sha256": "7d57d6ef1da808de76cf1b17958b82e8fc6101dee9b27739c479fa0bc3387072"
+    },
+    "version": 1
+}

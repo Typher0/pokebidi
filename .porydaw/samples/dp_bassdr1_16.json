@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 36,
+        "cropEnd": 2755,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 0,
+        "loopOn": false,
+        "loopStart": 0,
+        "normalizeMode": 0,
+        "targetRate": 12000
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_bassdr1_16.aif",
+        "sf2Zone": -1,
+        "sha256": "d81e266eda846eec422c4cb3681ee83b8b5b5cf8a4215e02fe7e684346c15277"
+    },
+    "version": 1
+}

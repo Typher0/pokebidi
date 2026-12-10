@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 60,
+        "cropEnd": 3455,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 3453,
+        "loopOn": true,
+        "loopStart": 809,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/hg_123elastkc2.aif",
+        "sf2Zone": -1,
+        "sha256": "d4662f6cc2f49e064f6d50031a6c4d27afce5f0386739a19fbc78cc271cb0d85"
+    },
+    "version": 1
+}

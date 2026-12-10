@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 46,
+        "cropEnd": 5033,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 5032,
+        "loopOn": true,
+        "loopStart": 776,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/hg_063ohh.aif",
+        "sf2Zone": -1,
+        "sha256": "c92424c69edc8029191c2036fc339e7375dd6ee77ee70869434d0266ca019e0e"
+    },
+    "version": 1
+}

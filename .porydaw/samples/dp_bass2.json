@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 32,
+        "cropEnd": 4463,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 0,
+        "loopOn": false,
+        "loopStart": 0,
+        "normalizeMode": 0,
+        "targetRate": 12500
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_bass2.aif",
+        "sf2Zone": -1,
+        "sha256": "6e6c49a35bf38a8de6b4f4de3ee444eb3829254a7a91b7a7d70da0f2158a7b7a"
+    },
+    "version": 1
+}

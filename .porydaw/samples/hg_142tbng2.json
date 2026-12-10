@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 60,
+        "cropEnd": 3923,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 3921,
+        "loopOn": true,
+        "loopStart": 1397,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/hg_142tbng2.aif",
+        "sf2Zone": -1,
+        "sha256": "9ad8dd0b1bc0a46e567067b3b1b08cf7acfb2cecad9632feafe38e3b8534e6ea"
+    },
+    "version": 1
+}

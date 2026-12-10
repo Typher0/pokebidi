@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 36,
+        "cropEnd": 2745,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 2744,
+        "loopOn": true,
+        "loopStart": 1921,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_violin_c1_16.aif",
+        "sf2Zone": -1,
+        "sha256": "586c08f48c8107c30b4ec7077199fe1fb535f3ddf174e65961c117b089dc1708"
+    },
+    "version": 1
+}

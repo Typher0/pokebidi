@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 60,
+        "cropEnd": 5399,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 5398,
+        "loopOn": true,
+        "loopStart": 1401,
+        "normalizeMode": 0,
+        "targetRate": 11000
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_sopranochoir60.aif",
+        "sf2Zone": -1,
+        "sha256": "7d4c32ae95836c6847a507ba3ba4f54b665533ebef7ea6536480e7d5b252e897"
+    },
+    "version": 1
+}

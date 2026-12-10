@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 31,
+        "cropEnd": 2909,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 2908,
+        "loopOn": true,
+        "loopStart": 1440,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_slapbass_g1_16.aif",
+        "sf2Zone": -1,
+        "sha256": "4e12f99ee87c1dffb2270cd349dc29e4d93f58627112b271b7b20c19192f8390"
+    },
+    "version": 1
+}

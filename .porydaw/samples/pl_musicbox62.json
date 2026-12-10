@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 62,
+        "cropEnd": 2902,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 2901,
+        "loopOn": true,
+        "loopStart": 1689,
+        "normalizeMode": 0,
+        "targetRate": 11760
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/pl_musicbox62.aif",
+        "sf2Zone": -1,
+        "sha256": "cc219307a1e2171223dc9230aa7e305b0cfe95c28106b4a3c3b60fcbb4cfcf80"
+    },
+    "version": 1
+}

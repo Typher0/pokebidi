@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 72,
+        "cropEnd": 2439,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 2438,
+        "loopOn": true,
+        "loopStart": 1326,
+        "normalizeMode": 0,
+        "targetRate": 5500
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_trombone_c4_16.aif",
+        "sf2Zone": -1,
+        "sha256": "2f585b464370a612600f36bd74eba221ae32d216dfb694e2a72fe34a04d29c79"
+    },
+    "version": 1
+}

@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 50,
+        "cropEnd": 1489,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 1488,
+        "loopOn": true,
+        "loopStart": 884,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_woodbass_d3_16.aif",
+        "sf2Zone": -1,
+        "sha256": "48c1b7aeffac2296fe0855bcc198a6afe97b34f92d729b1b1fcab44160770512"
+    },
+    "version": 1
+}

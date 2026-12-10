@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 60,
+        "cropEnd": 2021,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 2019,
+        "loopOn": true,
+        "loopStart": 430,
+        "normalizeMode": 0,
+        "targetRate": 7884
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/hg_092jazorgc4.aif",
+        "sf2Zone": -1,
+        "sha256": "cf279666fa891e5552512b3c5f2d619b3a38605a8fcc1c33440fc7adfc276450"
+    },
+    "version": 1
+}

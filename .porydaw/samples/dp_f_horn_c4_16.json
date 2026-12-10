@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 72,
+        "cropEnd": 5319,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 5318,
+        "loopOn": true,
+        "loopStart": 2431,
+        "normalizeMode": 0,
+        "targetRate": 5750
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_f_horn_c4_16.aif",
+        "sf2Zone": -1,
+        "sha256": "bd138f57a20f755709d80b1e51df3c6cfbea6c02c4a55e55d467e41dd234544e"
+    },
+    "version": 1
+}

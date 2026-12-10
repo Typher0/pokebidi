@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 28,
+        "cropEnd": 5685,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 0,
+        "loopEnd": 5684,
+        "loopOn": true,
+        "loopStart": 3431,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "/Users/danieliverson/Desktop/music_expansion/sound/direct_sound_samples/dp_pickbass_e1_16.aif",
+        "sf2Zone": -1,
+        "sha256": "9d91c20f1f8a6d571f1aefd9516a5ac21ccafae775c2a98d557e9e6073260783"
+    },
+    "version": 1
+}

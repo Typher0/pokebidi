@@ -270,7 +270,12 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_ILLUMINATE] =
     {
         .name = _("Illuminate"),
-        .description = COMPOUND_STRING("Encounter rate increases."),
+        .description =
+        #if B_ILLUMINATE_EFFECT >= GEN_9
+            COMPOUND_STRING("Accuracy can't be lowered."),
+        #else
+            COMPOUND_STRING("Encounter rate increases."),
+        #endif
         .aiRating = 0,
         .breakable = TRUE,
     },
@@ -2527,5 +2532,16 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .name = _("Asteroid Belt"),
         .description = COMPOUND_STRING("Hurts to touch and Levitates."),
         .aiRating = 6,
+    },
+    [ABILITY_AURA_GUARD] =
+    {
+        .name = _("Aura Guard"),
+        .description = COMPOUND_STRING("Halves damage from contact."),
+    },
+
+    [ABILITY_SPECIAL_ORDER] =
+    {
+        .name = _("Special Order"),
+        .description = COMPOUND_STRING("Unimplemented."),
     },
 };
