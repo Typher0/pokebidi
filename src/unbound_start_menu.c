@@ -618,7 +618,6 @@ static void Usm_LoadBgGfx(void)
 {
     u8* buffer = GetBgTilemapBuffer(0);
     CpuFastFill(0, buffer, BG_SCREEN_SIZE)
-    LoadBgTilemap(0, 0, 0, 0);
     DecompressAndLoadBgGfxUsingHeap(0, sUsmBgTiles, 0, 0, 0);
     DecompressDataWithHeaderWram(sUsmBgTilemap, buffer);
     LoadPalette(gStandardMenuPalette, BG_PLTT_ID(15), PLTT_SIZE_4BPP);

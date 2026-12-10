@@ -47,6 +47,7 @@
 #include "union_room.h"
 #include "dexnav.h"
 #include "wild_encounter.h"
+#include "unbound_start_menu.h"
 #include "constants/battle_frontier.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
@@ -588,7 +589,7 @@ void ShowReturnToFieldStartMenu(void)
 {
     sInitStartMenuData[0] = 0;
     sInitStartMenuData[1] = 0;
-    gFieldCallback2 = FieldCB_ReturnToFieldStartMenu;
+    gFieldCallback2 = FieldCB_UsmReturnToField;
 }
 
 void Task_ShowStartMenu(u8 taskId)

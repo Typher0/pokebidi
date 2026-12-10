@@ -57,23 +57,20 @@ u32 Even_CreateSprite(struct Even_CreateSpriteStruct *createStruct)
     oamData.size = createStruct->spriteSize;
     oamData.shape = createStruct->spriteShape;
 
-    u32 *spriteSrc;
-    if (createStruct->spriteCompressed)
-    {
-        spriteSrc = Alloc(GetDecompressedDataSize(createStruct->sprite));
-        DecompressDataWithHeaderWram(createStruct->sprite, spriteSrc);
-    }
-    else
-    {
-        spriteSrc = (u32 *)createStruct->sprite;
-    }
+    bool32 needSheet = (GetSpriteTileStartByTag(createStruct->tileTag) == TAG_NONE);
+    u32 *spriteSrc = NULL;
 
-    if (createStruct->palette != NULL)
+    if (needSheet)
     {
-        struct SpritePalette spritePalette;
-        spritePalette.tag = createStruct->palTag;
-        spritePalette.data = createStruct->palette;
-        LoadSpritePalette(&spritePalette);
+        if (createStruct->spriteCompressed)
+        {
+            spriteSrc = Alloc(GetDecompressedDataSize(createStruct->sprite));
+            DecompressDataWithHeaderWram(createStruct->sprite, spriteSrc);
+        }
+        else
+        {
+            spriteSrc = (u32 *)createStruct->sprite;
+        }
     }
 
     u32 byteSize = 0;
@@ -102,10 +99,13 @@ u32 Even_CreateSprite(struct Even_CreateSpriteStruct *createStruct)
         break;
     }
 
-    spriteSheet.data = spriteSrc;
-    spriteSheet.size = byteSize;
-    spriteSheet.tag = createStruct->tileTag;
-    LoadSpriteSheet(&spriteSheet);
+    if (needSheet)
+    {
+        spriteSheet.data = spriteSrc;
+        spriteSheet.size = byteSize;
+        spriteSheet.tag = createStruct->tileTag;
+        LoadSpriteSheet(&spriteSheet);
+    }
 
 
     spriteTemplate = Alloc(sizeof(*spriteTemplate));
@@ -123,7 +123,7 @@ u32 Even_CreateSprite(struct Even_CreateSpriteStruct *createStruct)
 
     Free(spriteTemplate);
 
-    if (createStruct->spriteCompressed)
+    if (needSheet && createStruct->spriteCompressed)
         Free(spriteSrc);
     return spriteId;
 }
@@ -140,7 +140,7 @@ u32 Even_CreateSpriteParametrized(const u32* sprite, u16 tileTag, const u16* pal
     cs.spriteShape = shape;
     cs.posX = x;
     cs.posY = y;
-    cs.subpriority = 0;
+    cs.subpriority = subpriority;
     cs.callback = callback;
     cs.spriteCompressed = spriteCompressed;
     return Even_CreateSprite(&cs);
