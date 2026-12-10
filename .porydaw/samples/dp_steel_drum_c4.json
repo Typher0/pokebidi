@@ -1,0 +1,26 @@
+{
+    "params": {
+        "baseKey": 60,
+        "cropEnd": 38809,
+        "cropStart": 0,
+        "crossfadeOn": false,
+        "dcRemove": 0,
+        "ditherOn": false,
+        "exactPitchOverride": 0,
+        "fadeIn": true,
+        "fadeOut": true,
+        "fineTuneCents": 1.91,
+        "loopEnd": 1727,
+        "loopOn": false,
+        "loopStart": 1726,
+        "normalizeMode": 0,
+        "targetRate": 13379
+    },
+    "source": {
+        "leftOnly": false,
+        "path": "C:/Users/weavi/Downloads/Ensoniq-VFX-SD-Steel-Drum-C4.wav",
+        "sf2Zone": -1,
+        "sha256": "f09a894358faf050c944359d388fcbb55456f0534f8b10f38d479b3dd2460642"
+    },
+    "version": 1
+}
